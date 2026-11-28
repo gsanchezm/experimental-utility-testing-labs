@@ -231,7 +231,7 @@ class MeasuredWorkflowTests(unittest.TestCase):
         for needle in ("START_RECORD = 'manifests/e10-campaign-start-v1.yaml'", "'E10 campaign status IN_PROGRESS'", 'G-E10-A2',
                        "manifests/e10-dispatch-authorization-{SUT_TAGS.get(sut", "manifests/e10-further-attempt-approval-{SUT_TAGS.get(sut",
                        "CONTROLLED = 'experiments/E10-visual/controlled-instance-status.yaml'", "gate('configuration names the H5 hypothesis label'",
-                       'no canonical scenario', 'G-10', 'tools.visual', 'G-11', "CAL = 'manifests/e10-calibration-v1.yaml'", 'E10_CALIBRATION_RECORD',
+                       'no canonical scenario', 'G-10', 'tools.visual', 'G-11', "CAL = 'manifests/e10-calibration-v2.yaml'", 'E10_CALIBRATION_RECORD',
                        'E10_DISPATCH_AUTHORIZATION', 'E10_FURTHER_ATTEMPT_APPROVAL', 'PIXELMATCH_VERSION', 'PIXELMATCH_TARBALL_SHA256',
                        'PIXELMATCH_INDEX_SHA256', 'CAPTURE_VERSION', "'calibration_record_sha256'"):
             self.assertIn(needle, t)

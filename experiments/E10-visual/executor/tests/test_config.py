@@ -32,7 +32,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(self.cfg['capture']['settle']['image_timeout_ms'], 5000)
 
     def test_the_conditions_file_carries_the_calibrated_thresholds_and_null_means_the_floors_provisionally(self):
-        # the pair of every condition is the one of manifests/e10-calibration-v1.yaml (every baseline pair gave the floors)
+        # the pair of every condition is the one of manifests/e10-calibration-v2.yaml (every baseline pair gave the floors)
         for c in self.cfg['conditions']:
             thr = config.thresholds(self.cfg, c)
             self.assertEqual(thr, {'T_R': 0.0005, 'T_e': 0.01, 'provisional': False, 'source': 'calibration record'}, c['condition_id'])

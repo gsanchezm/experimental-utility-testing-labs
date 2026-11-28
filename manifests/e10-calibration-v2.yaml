@@ -1,0 +1,26 @@
+# manifests/e10-calibration-v2.yaml -- the calibration of the thresholds T_R and T_e of the detection rule of E10-visual under the corrected implementation (decision E10-D-14, manifests/campaign-execution-decisions-v25.yaml; recalibration decided in manifests/campaign-execution-decisions-v28.yaml).
+# ORCHESTRATOR record. It supersedes manifests/e10-calibration-v1.yaml, which stays as written and public (immutable) and was computed under the previous implementation hash. Computed mechanically by the rule written before any DRY_RUN (experiments/E10-visual/campaign-configuration-draft.md, section 3): T_R = max(0.0005, 2 x the largest R of A against A2) and T_e = max(0.01, 2 x the largest r(e) of A against A2), from the baseline-against-baseline pairs of the DRY_RUN rounds under one implementation hash only, never from an A-against-B comparison. It starts, authorizes, dispatches and freezes nothing. Immutable once committed; a further recalibration is a new version file.
+record_class: "E10_CALIBRATION_RECORD"
+record_id: "E10-CALIBRATION-2"
+study_id: "EUS-2026-001"
+campaign_id: "E10-visual"
+status: LOCKED
+supersedes: "manifests/e10-calibration-v1.yaml"
+supersession_reason: "the executor was corrected after DRY_RUN round 4 (the image wait of the settle of a capture is bounded), which changed the implementation hash; the rounds of the record v1 ran under the previous hash"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-11-28"
+implementation_sha256: "ac56ac6549b5bb478b584cc17efca415b2c8a9dcd9730cdc2621094c0776a0e0"
+implementation_note: "sha256 of experiments/E10-visual/executor/run-condition.sh, which embeds the digests of every executor file; the rounds below ran under it (rounds 1 to 4 ran under other hashes and are not used)"
+rule: {floors: {T_R: 0.0005, T_e: 0.01}, calibration_factor: 2, inputs: "the A-against-A2 comparison records (*-AA2-comparison.json) of the executions of the rounds below; one pair per execution and view"}
+rounds_used:
+  - {round: 5, run_id: "46183028204", artifacts_github_digests: {E10-DRY_RUN-E10-SUT01-WEB-PROBLEM-5: "sha256:ce00895898d8a74e1c929bc3b9f64cf0294e6588ff64454b82e0415bc8b30607", E10-DRY_RUN-E10-SUT02-WEB-VISUAL-5: "sha256:e5b6f79a7364555e98d781a32c06a6d23f874d0504c137651bfdb158074e500c", E10-DRY_RUN-E10-SUT03-WEB-IMAGE-5: "sha256:520e1905032abd2375a3db32c7d2bb32aa12e8c7a10cf02f1173a5bc7e34f1be", E10-DRY_RUN-E10-SUT03-WEB-SHIFT-5: "sha256:e30430f6839ffe347229025dace6033f75b7cce2ee5e3fab8ff9da80ad72b674"}}
+  - {round: 6, run_id: "46184238689", artifacts_github_digests: {E10-DRY_RUN-E10-SUT01-WEB-PROBLEM-6: "sha256:dbdbfa120646198bc4aae2a5a0f70a011e277fbbada2b30e07a9a57837163114", E10-DRY_RUN-E10-SUT02-WEB-VISUAL-6: "sha256:4c97238bab15d7ff6b3765365a292ccc55d39cefc127de728cd2451989bc913a", E10-DRY_RUN-E10-SUT03-WEB-IMAGE-6: "sha256:b4dd6f8b39ce904b771f10cf1d7d87ee7896fcc86cdc1ad74d08dacc77ff8472", E10-DRY_RUN-E10-SUT03-WEB-SHIFT-6: "sha256:fdc5db3413aa86ee7d0eb0a31c4dc3c7c6f9f595b8de63023d9c3f79fec8c8ca"}}
+pairs_per_view: {E10-SUT01-WEB-PROBLEM/catalog: 6, E10-SUT02-WEB-VISUAL/inventory: 6, E10-SUT02-WEB-VISUAL/cart: 6, E10-SUT02-WEB-VISUAL/menu_open: 6, E10-SUT03-WEB-IMAGE/shelf: 6, E10-SUT03-WEB-SHIFT/high_cls: 6}
+computation: "experiments/E10-visual/calibration/calibrate-e10.py (sha256 30aa1c6ad971bd0bb0d5a6c1047490348cc86c1f3f4031f8cee31a1cd124547e), which uses calibrate() of the executor, over the downloaded artifacts of the two rounds; its output is experiments/E10-visual/calibration/calibration-rounds-5-6.json (sha256 45e6cd99220579cf32d19b0e4ba6286e2cf47d305451dd4ac3191678ea5f84d1). The DRY_RUN artifacts themselves are not kept in the repository (their GitHub digests are above; GitHub retains them for 90 days)."
+conditions:
+  E10-SUT01-WEB-PROBLEM: {T_R: 0.0005, T_e: 0.01, n_pairs: 6, max_R_AA2: 0.0, max_r_AA2: 0.0, dry_run_run_ids: ["46183028204", "46184238689"]}
+  E10-SUT02-WEB-VISUAL: {T_R: 0.0005, T_e: 0.01, n_pairs: 18, max_R_AA2: 0.0, max_r_AA2: 0.0, dry_run_run_ids: ["46183028204", "46184238689"]}
+  E10-SUT03-WEB-IMAGE: {T_R: 0.0005, T_e: 0.01, n_pairs: 6, max_R_AA2: 9.809027777777778e-05, max_r_AA2: 0.0, dry_run_run_ids: ["46183028204", "46184238689"]}
+  E10-SUT03-WEB-SHIFT: {T_R: 0.0005, T_e: 0.01, n_pairs: 6, max_R_AA2: 0.0, max_r_AA2: 0.0, dry_run_run_ids: ["46183028204", "46184238689"]}
+result_note: "of the 36 pairs of A against A2, 35 are identical and one differs by 113 pixels (E10-SUT03-WEB-IMAGE, view shelf, round 6; R 9.81e-05; every r(e) is 0, the differing pixels lie outside the thumbnails), so twice the largest baseline value is below the floors in every condition and the thresholds are the floors, as in the record v1. The perturbed ratios were not an input."
+used_by: "the conditions file (conditions[].thresholds of experiments/E10-visual/conditions-draft.json), the Campaign configuration section of experiments/E10-visual/README.md at the START, and the gate G-11 of the measured workflow, which require the three to agree."

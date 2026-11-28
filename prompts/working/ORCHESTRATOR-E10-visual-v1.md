@@ -51,7 +51,7 @@ You dispatch only within a dispatch authorization that the human research lead i
 - the campaign START authorization id and the dispatch authorization id of this SUT;
 - the frozen prompt version (this procedure's version id, `ORCHESTRATOR-E10-visual-v1`) and its SHA-256;
 - the locked implementation hash (sha256 of `experiments/E10-visual/executor/run-condition.sh`);
-- the thresholds T_R and T_e of the condition, as the calibration record `manifests/e10-calibration-v1.yaml`, the locked configuration and its conditions file (`conditions[].thresholds` of `experiments/E10-visual/conditions-draft.json`) state them, the three being equal (decision E10-D-14); you read them and never calibrate, change or derive one from a capture of a measured run;
+- the thresholds T_R and T_e of the condition, as the calibration record `manifests/e10-calibration-v2.yaml`, the locked configuration and its conditions file (`conditions[].thresholds` of `experiments/E10-visual/conditions-draft.json`) state them, the three being equal (decision E10-D-14); you read them and never calibrate, change or derive one from a capture of a measured run;
 - the public repository and the workflow revision of `.github/workflows/e10-measured-execution.yml` to dispatch.
 
 Before the first dispatch of a condition, check each input against the locked campaign configuration, the authorization, and the public repository (the workflow file at the stated revision; `prompts/frozen/ORCHESTRATOR-E10-visual-v1.md` present; the implementation file's sha256). On any difference, stop and report; never adapt an input.

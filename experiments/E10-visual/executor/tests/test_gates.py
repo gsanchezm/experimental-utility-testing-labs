@@ -53,7 +53,7 @@ DISPATCH = 'manifests/e10-dispatch-authorization-sut03-v1.yaml'
 FURTHER = 'manifests/e10-further-attempt-approval-sut03-v1.yaml'
 CONTROLLED = 'experiments/E10-visual/controlled-instance-status.yaml'
 README = 'experiments/E10-visual/README.md'
-CAL = 'manifests/e10-calibration-v1.yaml'
+CAL = 'manifests/e10-calibration-v2.yaml'
 COMPARE = 'experiments/E10-visual/executor/executor/compare.py'
 CAPTURE_PY = 'experiments/E10-visual/executor/executor/capture.py'
 TOOLCHAIN = 'manifests/toolchain-manifest.yaml'
@@ -396,7 +396,7 @@ class GateTests(unittest.TestCase):
                          'the conditions file states T_R and T_e of the condition (conditions[cond].thresholds), equal to the calibration record'):
             self.assertTrue(any(fragment in l for l in passes), fragment + '\n' + r.stdout)
         # nothing of the repository is changed by the gate
-        self.assertTrue(os.path.exists(os.path.join(REPO, 'manifests', 'e10-calibration-v1.yaml')))  # read, never written, by the gate
+        self.assertTrue(os.path.exists(os.path.join(REPO, 'manifests', 'e10-calibration-v2.yaml')))  # read, never written, by the gate
 
 
 if __name__ == '__main__':
