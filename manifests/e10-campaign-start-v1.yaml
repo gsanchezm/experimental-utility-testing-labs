@@ -1,0 +1,59 @@
+# manifests/e10-campaign-start-v1.yaml -- provenance record of the E10-visual campaign START (operation OP-START-E10; protocol/change-control-v1.md, section 7, moment 1; modeled on manifests/e08-campaign-start-v1.yaml). Immutable once committed.
+record_class: "CAMPAIGN_START"
+record_id: "E10-CAMPAIGN-START-01"
+study_id: "EUS-2026-001"
+campaign_id: "E10-visual"
+operation_id: "OP-START-E10"
+recorded_by_role: "ORCHESTRATOR"
+start_date: "2026-11-28"
+start_date_note: "local date (America/Mexico_City), the convention of the E06, E07 and E08 records; start_timestamp_utc is the same instant in UTC and falls on the following calendar day"
+start_timestamp_utc: "2026-11-29T00:47:32Z"
+authorization_id: "E10-START-AUTH-01"
+binding: "protocol/change-control-v1.md, section 7, moment 1 (campaign NOT_STARTED -> IN_PROGRESS)"
+approval:
+  given_by: the human research lead
+  channel: given directly to the ORCHESTRATOR in its conversation, as the answer to one question dialog of two questions (the START with the lock of the configuration and the freeze of the dispatch prompt, and the local build of the export v100)
+  question_stamp: null
+  answer_stamp: null
+  stamp_note: "the harness stamps of the dialog are not available to the ORCHESTRATOR in this session; the clock reading above is the system clock when the record was written, after the answer. answer_text restates the answer as it was returned, assembled from the two question strings that were sent and the two options chosen, in the format of the answer; its sha256 is that of the restated text, UTF-8, without a trailing line feed."
+  answer_text_bytes: 2459
+  answer_text_sha256: 4069605d49ed460127847c92368ede841d3e19255d01878e85b554edc23256c6
+  answer_text: "Your questions have been answered: \"Paquete de START de E10-visual preparado y commiteado en local (commits 8a1aadcfa y c3a6d0e1f; nada iniciado, autorizado, despachado ni exportado). ¿Aplico el START bajo la autorización E10-START-AUTH-01? Esto bloquearía la configuración de la campaña (texto experiments/E10-visual/campaign-configuration-start-text-draft.md, sha256 a7d29014ba4dad86824ab11aa698cbdeb1a0db398e90727b78cd2c710a0ad146: 4 condiciones web en SUT-01 (1), SUT-02 (1) y SUT-03 (2), N = 50 cada una, 200 ejecuciones, intento 1, etiqueta H5 descriptiva, umbrales T_R 0.0005 y T_e 0.01 del registro de calibración v2, hash de implementación ac56ac65...) y congelaría el prompt de despacho ORCHESTRATOR-E10-visual-v1 (copia idéntica del de trabajo, sha256 9ff9937b029e...), con la campaña en IN_PROGRESS; el START no autoriza ningún despacho. Ensayo del gate en copia temporal con autorizaciones sintéticas: 58 de 58 compuertas por condición, el árbol actual falla cerrado, 8 mutaciones fallan donde deben y 117 pruebas pasan. E10-D-19 (1500 s / 120 min) y E10-D-20 (todas las imágenes) ya las decidiste en v27, no se vuelven a preguntar. Tres cosas que debes saber antes de decidir: (1) el elemento más débil de SUT-02 (ícono de cerrar, rotado 3°) dio r = 0.0103 contra T_e = 0.01 en las rondas DRY_RUN, margen de 3 %, así que NOT_DETECTED es posible y es un resultado válido; (2) SUT-01 depende de imágenes de upload.wikimedia.org: una ejecución cuya imagen base no cargue es INCONCLUSIVE (externa), fuera del denominador; (3) para reflejar tu decisión v27 corregí solo el TEXTO de TIMEOUT_POLICY del workflow medido (ningún valor, paso ni compuerta cambió), pero eso cambia su sha256 (v27 decía que los workflows no cambiarían) y GitHub aún no lo ha leído; la alternativa es dejar el texto viejo, que quedaría copiado en el provenance de cada corrida medida.\"=\"Sí, aplica el START (Recomendada)\", \"Si aplico el START: ¿construyo en local el export público v100 y lo verifico (sin push)? Incluiría el estado del START, el workflow medido con el texto corregido, el prompt congelado, el estado VERIFIED de las instalaciones controladas, el paquete y el registro del START. Su push sería otra pregunta con su línea exacta y esperaría tu sí; después vendrían las tres autorizaciones de despacho, que son solo tuyas.\"=\"Sí, construye v100 en local (Recomendada)\". You can now continue with these answers in mind."
+  chosen_option: "Sí, aplica el START (Recomendada)"
+  what_the_question_offered: "the START of E10-visual under the authorization id E10-START-AUTH-01 (proposed by the ORCHESTRATOR in the question and issued by the human research lead's approval); the lock of the text of experiments/E10-visual/campaign-configuration-start-text-draft.md (sha256 a7d29014ba4dad86824ab11aa698cbdeb1a0db398e90727b78cd2c710a0ad146) as the Campaign configuration section of experiments/E10-visual/README.md, with the hashes that the question named by prefix (executor implementation ac56ac65..., prompt 9ff9937b029e...) and the thresholds T_R 0.0005 and T_e 0.01 of the calibration record v2; the freeze of the dispatch procedure prompt as a byte-identical copy; the status IN_PROGRESS; and the statement that the START authorizes no dispatch; it disclosed three things (the margin of E10-SUT02-WEB-VISUAL, whose weakest element gave r = 0.0103 against T_e = 0.01 in the DRY_RUN rounds; the external image dependency of E10-SUT01-WEB-PROBLEM; the text correction of the measured workflow, which changes its sha256 although decision v27 had said that the workflows would not change, with the alternative of leaving the old text), and stated that E10-D-19 and E10-D-20 were decided in manifests/campaign-execution-decisions-v27.yaml and were not asked again"
+package:
+  path: experiments/E10-visual/campaign-configuration-start-text-draft.md
+  draft_sha256: a7d29014ba4dad86824ab11aa698cbdeb1a0db398e90727b78cd2c710a0ad146
+  package_record: manifests/e10-campaign-start-package-v1.yaml
+  note: "the locked section differs from the draft only by two deletions: the sentence that said the values are recomputed at the START ('DRAFT text: ...'), and the words 'TO BE ISSUED: this id is a proposal until the human research lead issues it' after the START id"
+locked:
+  implementation_sha256: ac56ac6549b5bb478b584cc17efca415b2c8a9dcd9730cdc2621094c0776a0e0
+  executable_conditions: "4 (the conditions of experiments/E10-visual/conditions-draft.json; SUT-01: 1, SUT-02: 1, SUT-03: 2)"
+  sample_size: "N = 50 per condition, EX0001 to EX0050, attempt 1 each (200 executions)"
+  thresholds: "T_R 0.0005 and T_e 0.01 for each condition (manifests/e10-calibration-v2.yaml, sha256 491cb865a2f85827cf3d21f6cd9c46492cf429a2abff1a5a80250d25f60b74b1)"
+  prompt_version: ORCHESTRATOR-E10-visual-v1
+  prompt_sha256: 9ff9937b029ee4ab0ea165be8486caa74b772c2f28771dc3fa9bc2cb2d2fc756
+  conditions_file_sha256: 5acab6992ad8a1f54920109c2e0c9350d65b66880f6b7ec21900b2f686c6642f
+  measured_workflow_sha256: 44bf07f07ea9d46cb13ca2b68104cc801af07a209281f12b19b9ee8913259864
+  schema_sha256: 9a86cf37c4ccd2abe3368866309e18a9f9554a2330f5dceeacda6d02a2932757
+  section_inserted_sha256: e41717ebbba48b28ce0c7c23c7782e0eb854d688e1d6410a65286611825b4578
+  time_budgets: "kept (E10-D-19, manifests/campaign-execution-decisions-v27.yaml): watchdog 1500 s per execution, measured job 120 minutes"
+  image_retention: "every PNG of every execution kept, whole (E10-D-20, manifests/campaign-execution-decisions-v27.yaml)"
+  start_authorization_id: E10-START-AUTH-01
+files_written:
+- experiments/E10-visual/README.md
+- protocol/CHANGELOG.md
+- manifests/study-manifest.yaml
+- manifests/README.md
+- prompts/frozen/ORCHESTRATOR-E10-visual-v1.md
+- manifests/e10-campaign-start-v1.yaml
+- experiments/E10-visual/controlled-instance-status.yaml
+- experiments/E10-visual/executor/tests/test_workflows.py
+- experiments/E10-visual/executor/tests/test_gates.py
+does_not:
+- "issue any dispatch authorization (E10-DISPATCH-SUT01-AUTH-01, E10-DISPATCH-SUT02-AUTH-01 and E10-DISPATCH-SUT03-AUTH-01 are names, not issued)"
+- "dispatch anything or run any workflow"
+- "export or push anything (the export v100 build was approved in the same dialog and is a local build with no push)"
+- "edit any workflow, executor file, or protocol document other than the change-log row"
+- "edit the agent-instructions file (its update needs the human research lead's yes)"
+next: "the export v100 (local build approved; its push needs the human research lead's yes to the exact line), the gate step re-run on the exported tree, then the dispatch authorizations of SUT-01, SUT-02 and SUT-03 that the human research lead issues under Section 3.7 (one record per SUT, N = 50, attempt 1, with the implementation and prompt SHA-256 values above), their export, and then the dispatches under the frozen procedure."

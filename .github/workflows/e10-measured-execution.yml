@@ -86,7 +86,7 @@ env:
   RECORD_CLASS: MEASURED_EXPERIMENT
   ARTIFACT_RETENTION_DAYS: "90"
   EXPECTED_EXECUTIONS: "50"
-  TIMEOUT_POLICY: "job timeout-minutes as declared (measured-execution job 120 minutes, to be set again from the DRY_RUN durations before the START, decision E10-D-19; gate and provenance jobs 10 minutes); executor watchdog per execution as declared in the executor (a draft value, set from the DRY_RUN durations before the START, decision E10-D-19); no step retry; no automatic re-run"
+  TIMEOUT_POLICY: "job timeout-minutes as declared (measured-execution job 120 minutes, gate and provenance jobs 10 minutes); executor watchdog 1500 s per execution; no step retry; no automatic re-run"
   RETRY_POLICY: "none: one job per dispatch; attempt 1 under the dispatch authorization; a further attempt only under a further-attempt approval record (G-E10-A2); github.run_attempt must be 1"
   CONCURRENCY_POLICY: "one run per condition at a time; never cancel in progress"
 
@@ -484,8 +484,8 @@ jobs:
     needs: [gate, provenance]
     if: ${{ needs.gate.outputs.all_gates_passed == 'true' }}
     runs-on: ubuntu-24.04
-    # DRAFT ceiling for one condition (fifty executions of three captures per view on one shared instance; SUT-02 has three views). It is
-    # set again from the DRY_RUN durations before the START (decision E10-D-19) and, once locked, is never raised.
+    # Ceiling for one condition (fifty executions of three captures per view on one shared instance; SUT-02 has three views), kept as
+    # declared (decision E10-D-19, manifests/campaign-execution-decisions-v27.yaml); once locked, it is never raised.
     timeout-minutes: 120
     steps:
       - name: Check out common frozen inputs and only the assigned SUT's raw-data subtree

@@ -361,10 +361,9 @@ class GateTests(unittest.TestCase):
         self.assertFailsOn(state, 'second-condition-conditions-file-differs', 'the conditions file states T_R and T_e of the condition')
 
     def test_as_is_repository_state_fails_closed(self):
-        """Run the gate against this repository as it is. E10 is NOT_STARTED: it has no START row, no START record, no locked configuration, no dispatch
-        authorization, no frozen prompt, no verified controlled instance and no calibration record (the instrument is pinned in `tools.visual` since the
-        approval of 2026-11-28, so the six gates of G-10 hold), so with placeholder ids the gate must fail on each of these, and on the three gates of the calibration record in particular. The gates
-        that depend only on files that exist (the conditions file, governance v6, the run-manifest schema v2) hold."""
+        """Run the gate against this repository as it is: the START was applied on 2026-11-28 (E10-START-AUTH-01) and no dispatch authorization was issued, so with
+        placeholder ids the gate must fail on the START id, the dispatch authorization and the frozen prompt of the placeholder, while the START status,
+        the locked configuration, the thresholds stated by it and the gates that depend only on files that exist hold."""
         state = base_state()
         script = os.path.join(self.work, 'as-is-gate.py')
         with open(script, 'w', encoding='utf-8') as f:
@@ -378,14 +377,18 @@ class GateTests(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0, r.stdout)
         fails = [l for l in r.stdout.splitlines() if l.startswith('FAIL ')]
         passes = [l for l in r.stdout.splitlines() if l.startswith('PASS ')]
-        for fragment in ('E10 campaign status IN_PROGRESS: NOT_STARTED', 'exactly one E10 campaign START change-log row', 'START record exists',
-                         'locked "Campaign configuration" record exists', 'exactly one dispatch authorization record', 'executor prompt frozen file exists',
-                         'controlled instance status CONTROLLED', 'GitHub Actions environment verification VERIFIED',
-                         # the calibration record exists, but no locked configuration states its thresholds or names its sha256
-                         'states T_R and T_e of the condition once, equal to the calibration record', 'configuration names the sha256 of the calibration record'):
+        for fragment in ('START row carries the campaign START authorization id', 'exactly one dispatch authorization record', 'executor prompt frozen file exists'):
             self.assertTrue(any(fragment in l for l in fails), fragment + '\n' + r.stdout)
+        for fragment in ('E10 campaign status IN_PROGRESS', 'exactly one E10 campaign START change-log row',
+                         'locked "Campaign configuration" record exists',
+                         # the locked configuration states the thresholds of the condition and names the sha256 of the calibration record
+                         'states T_R and T_e of the condition once, equal to the calibration record', 'configuration names the sha256 of the calibration record'):
+            self.assertTrue(any(fragment in l for l in passes), fragment + '\n' + r.stdout)
         for fragment in ('condition is one of the four E10 conditions of the conditions file', 'condition belongs to the assigned SUT', 'condition is a web condition',
                          'agent-governance-v6 is FROZEN-PRE-DATA or AMENDED', 'run-manifest schema v2 present',
+                         # G-6: the status record of 2026-11-29 marks the four conditions VERIFIED by DRY_RUN round 6 (run 46184238689)
+                         'controlled instance status CONTROLLED', 'GitHub Actions environment verification VERIFIED', 'no provisioning change awaiting re-verification',
+                         'environment_type SELF_HOSTED',
                          # G-10: the instrument pin of manifests/toolchain-manifest.yaml agrees with the executor
                          'toolchain entry tools.visual names the instrument and a version', 'tools.visual version equals PIXELMATCH_VERSION',
                          'tools.visual tarball_sha256 equals', 'tools.visual index_sha256 equals', 'tools.visual playwright_version equals',
