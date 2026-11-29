@@ -240,9 +240,10 @@ class MeasuredWorkflowTests(unittest.TestCase):
         for needle in ("calibration_record_sha256: ${{ steps.gates.outputs.calibration_record_sha256 }}", "'calibration_record_sha256': sha(CAL)",
                        "PROV_CALIBRATION_SHA256: ${{ needs.gate.outputs.calibration_record_sha256 }}", "'calibration_record_sha256': e['PROV_CALIBRATION_SHA256']"):
             self.assertIn(needle, t)
-        # the START was applied on 2026-11-28 and authorized no dispatch: no dispatch authorization or further-attempt approval exists
-        for pattern in ('e10-dispatch-authorization-*', 'e10-further-attempt-approval-*'):
-            self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', pattern)), [], pattern)
+        # the START was applied on 2026-11-28 and the three dispatch authorizations were issued on 2026-11-29; no further-attempt approval exists
+        self.assertEqual(sorted(os.path.basename(x) for x in glob.glob(os.path.join(REPO, 'manifests', 'e10-dispatch-authorization-*'))),
+                         ['e10-dispatch-authorization-sut01-v1.yaml', 'e10-dispatch-authorization-sut02-v1.yaml', 'e10-dispatch-authorization-sut03-v1.yaml'])
+        self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', 'e10-further-attempt-approval-*')), [])
 
     def test_the_executor_is_run_only_on_the_locked_hash_with_no_executions_override_and_the_artifact_is_immutable(self):
         t = read(MEASURED)

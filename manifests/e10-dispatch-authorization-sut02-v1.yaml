@@ -1,0 +1,62 @@
+# manifests/e10-dispatch-authorization-sut02-v1.yaml -- record of the dispatch authorization E10-DISPATCH-SUT02-AUTH-01 (protocol/agent-governance-v6.md, Section 3.7).
+# The human research lead's issuance, for the assigned system under test (SUT) SUT-02, of the authorization under which the ORCHESTRATOR dispatches the frozen measured-execution workflow of E10-visual for the 1 executable condition listed below. ORCHESTRATOR record of operation OP-DISPATCH-E10-02. Immutable once committed; a revocation is a new record.
+# The record itself is not a measured experiment and executes nothing; the dispatches it covers are recorded one by one in manifests/e10-measured-dispatch/e10-sut02.jsonl.
+record_id: "E10-DISPATCH-AUTHORIZATION-SUT02-01"
+record_class: "E10_DISPATCH_AUTHORIZATION"
+authorization_id: "E10-DISPATCH-SUT02-AUTH-01"
+version: 1
+study_id: "EUS-2026-001"
+campaign_id: "E10-visual"
+operation_id: "OP-DISPATCH-E10-02"
+assigned_sut: "SUT-02"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-11-29"
+recorded_utc: "2026-11-29T12:46:15Z"
+status: "ISSUED"
+record_validity: "VALID"
+dispatch_eligibility: "ELIGIBLE"
+revoked: false
+attempt: 1
+authorization_date: "2026-11-29"
+issued_by: "human research lead"
+authorizes_dispatches: true  # of exactly the executions listed under scope, within the limits below
+measured_experiment: false  # this record; the executions it covers are MEASURED_EXPERIMENT runs of the frozen GitHub Actions path
+executes_anything: false
+revocable_by_the_human_research_lead: true  # at any time; no revocation exists at the time of this record
+campaign_start_authorization_id: E10-START-AUTH-01
+governing_protocol: protocol/agent-governance-v6.md, Section 3.7
+n_executions: 50  # per condition
+conditions:  # in the order of the dispatch fixed by the locked campaign configuration (experiments/E10-visual/README.md; experiments/E10-visual/conditions-draft.json)
+  - E10-SUT02-WEB-VISUAL
+scope:
+  assigned_sut: SUT-02
+  executions_in_all: 50
+  order: "for the conditions in the order above, one condition at a time: the single workflow run of a condition (its executions EX0001 to EX0050) is dispatched only after the run before it concluded and was imported; never a second run of a condition while one is in progress; the chains of SUT-01, SUT-02 and SUT-03 are independent and may run concurrently"
+  attempt: 1  # attempt + 1 is dispatched only on a separate explicit instruction that names the condition and the execution
+  dispatches_per_condition: 1  # one workflow run holds the 50 executions of a condition
+  record_of_dispatches: manifests/e10-measured-dispatch/e10-sut02.jsonl  # append-only, committed before each dispatch; the run identity is appended after it
+  no_adaptation: "no decision whether, when, or how to dispatch depends on a measured output of any SUT (Sections 3.5 and 3.7)"
+  not_authorized: [any further attempt, any other condition or SUT, any change of workflow or executor, the freeze of the campaign]
+frozen_inputs:
+  public_repository: gsanchezm/experimental-utility-testing-labs
+  ref: main
+  public_main_when_issued: 4bd30b065f41937314689c6bcd8641fc2c845683
+  workflow: .github/workflows/e10-measured-execution.yml
+  workflow_sha256: 44bf07f07ea9d46cb13ca2b68104cc801af07a209281f12b19b9ee8913259864
+  executor_prompt_version: ORCHESTRATOR-E10-visual-v1
+  executor_implementation_sha256: ac56ac6549b5bb478b584cc17efca415b2c8a9dcd9730cdc2621094c0776a0e0  # experiments/E10-visual/executor/run-condition.sh
+  executor_prompt_sha256: 9ff9937b029ee4ab0ea165be8486caa74b772c2f28771dc3fa9bc2cb2d2fc756  # prompts/frozen/ORCHESTRATOR-E10-visual-v1.md
+  conditions_file_sha256: 5acab6992ad8a1f54920109c2e0c9350d65b66880f6b7ec21900b2f686c6642f  # experiments/E10-visual/conditions-draft.json (it carries the thresholds of every condition)
+  calibration_record_sha256: 491cb865a2f85827cf3d21f6cd9c46492cf429a2abff1a5a80250d25f60b74b1  # manifests/e10-calibration-v2.yaml
+  run_manifest_schema_sha256: 9a86cf37c4ccd2abe3368866309e18a9f9554a2330f5dceeacda6d02a2932757  # schemas/run-manifest.schema.v2.json
+  campaign_start_authorization_id: E10-START-AUTH-01
+human_approval:
+  text_verbatim: "Your questions have been answered: \"¿Emites las autorizaciones de despacho de E10-visual? Solo tú puedes emitirlas (gobernanza v6, Sección 3.7). ALCANCE EXACTO. (A) E10-DISPATCH-SUT01-AUTH-01: SUT-01; 1 condición, E10-SUT01-WEB-PROBLEM; 50 ejecuciones (EX0001 a EX0050). (B) E10-DISPATCH-SUT02-AUTH-01: SUT-02; 1 condición, E10-SUT02-WEB-VISUAL; 50 ejecuciones. (C) E10-DISPATCH-SUT03-AUTH-01: SUT-03; 2 condiciones en este orden, E10-SUT03-WEB-IMAGE y luego E10-SUT03-WEB-SHIFT; 50 ejecuciones cada una, 100 en total. En conjunto 4 despachos y 200 ejecuciones. Las tres: intento 1, id de START E10-START-AUTH-01, una sola corrida de workflow por condición (las 50 ejecuciones van dentro de ese job, cada una con tres capturas A, B y A2 por vista, cada captura desde una carga nueva de página en un contexto de navegador nuevo); dentro de un SUT cada condición se despacha solo después de que la anterior concluyó y se importó; las cadenas de SUT-01, SUT-02 y SUT-03 son independientes y puedo correrlas a la vez; ningún segundo despacho de una condición mientras una está en curso; ningún re-run; ningún intento adicional sin tu aprobación explícita que nombre la condición y la ejecución. Insumos congelados que cada autorización registra: workflow .github/workflows/e10-measured-execution.yml (sha256 44bf07f07ea9d46cb13ca2b68104cc801af07a209281f12b19b9ee8913259864), prompt ORCHESTRATOR-E10-visual-v1 (sha256 9ff9937b029ee4ab0ea165be8486caa74b772c2f28771dc3fa9bc2cb2d2fc756), implementación run-condition.sh (sha256 ac56ac6549b5bb478b584cc17efca415b2c8a9dcd9730cdc2621094c0776a0e0), archivo de condiciones conditions-draft.json, que lleva los umbrales (sha256 5acab6992ad8a1f54920109c2e0c9350d65b66880f6b7ec21900b2f686c6642f), registro de calibración manifests/e10-calibration-v2.yaml (sha256 491cb865a2f85827cf3d21f6cd9c46492cf429a2abff1a5a80250d25f60b74b1), esquema del run manifest v2 (sha256 9a86cf37c4ccd2abe3368866309e18a9f9554a2330f5dceeacda6d02a2932757) y main público al emitir 4bd30b065f41937314689c6bcd8641fc2c845683 (export v100). Registro de despachos: manifests/e10-measured-dispatch/e10-sut01.jsonl, e10-sut02.jsonl y e10-sut03.jsonl, append-only, escrito y confirmado ANTES de cada despacho. Diferencia revelada: bajo esta sección das la aprobación una vez por SUT y ningún despacho espera a que veas el resultado anterior; los controles son la configuración bloqueada, el gate de 58 comprobaciones, las condiciones de parada del prompt congelado (gate fallido, conclusión del workflow distinta de success, artefacto sin los 50 manifiestos, insumo distinto del bloqueo, importación que obligaría a omitir, adelgazar, recodificar o truncar una imagen, cruce de un límite) y tu revocación en cualquier momento; un defecto que pase todos los gates y no active una parada se repite hasta una parada o una revocación, y todo análisis o publicación de estos resultados lo dice. Una categoría registrada (DETECTED, NOT_DETECTED, INCONCLUSIVE_, START_, INTERRUPTED_, STUB_NO_BUNDLE) es dato, nunca una parada. Verificación de hoy: sobre el árbol real, sin autorizaciones, el gate pasa 48 de 58 comprobaciones en cada condición y falla solo las 10 de la autorización; con los tres registros que genero (ensayados en una copia con un texto sintético, nada escrito en el repositorio) pasa 58 de 58 en cada una de las cuatro condiciones, y nueve mutaciones de un registro (hash, condición, estado, revocación, id de START, intento, SUT) fallan cada una en la comprobación esperada. Cinco cosas de E10 que te recuerdo: (1) E10-SUT01-WEB-PROBLEM depende de hosts externos, upload.wikimedia.org y broken-image-url.com (E10-D-12): si una imagen del Estado A no carga, la ejecución es INCONCLUSIVE_EXTERNAL_IMAGE_NOT_LOADED con atribución EXTERNAL, dato y no parada; una caída del host durante la corrida deja las 50 en esa categoría y repetir la condición sería un intento adicional que solo tú puedes aprobar; (2) E10-SUT02-WEB-VISUAL puede dar NOT_DETECTED en las 50 por su elemento más débil (los dos iconos rotados 3 grados mueven sus bordes menos de un píxel y el piso T_e es 1 % de la región); es un resultado válido y vistas, elementos y pisos no se cambian (E10-D-9, E10-D-14); (3) E10-SUT03-WEB-SHIFT espera #shift-target, el elemento que nombra el mecanismo de SUT03-EV-0012; la observación de E08 de que #target-text no se mueve en esa misma página se conocía al elegirlo (E10-D-10, E10-D-11) y un NOT_DETECTED en las 50 es válido; (4) los umbrales de las cuatro condiciones, T_R = 0.0005 y T_e = 0.01, son los pisos fijados antes de toda captura: la calibración v2 salió de 36 pares de línea base contra línea base de las rondas DRY_RUN 5 y 6 bajo el hash de implementación bloqueado y todos dieron los pisos; una perturbación que cambie menos del 1 % de la región de un elemento no se detecta, por real que sea; (5) el workflow de ejecución medida nunca ha corrido (0 corridas; GitHub aceptó el archivo en el push de v100 y su paso de gate solo se ensayó en copias), así que el primer despacho es su primera corrida real, y cada PNG de cada ejecución se conserva entero (E10-D-20; unos 216 MB para las 200 ejecuciones, cerca de 57, 108, 43 y 8 MB por condición): si el repositorio no pudiera guardarlas enteras es una parada, nunca motivo para quitar imágenes. Hubo seis rondas de DRY_RUN; las rondas 5 y 6 corrieron completas bajo el hash bloqueado. ESTADO QUE DEBES SABER: la validación del push de v100 está en verde (run 46217726517, 4 de 4 jobs), E10 está IN_PROGRESS y publicado, y no existe ninguna autorización ni despacho. Qué NO hace esta emisión: no despacha nada todavía; las autorizaciones se registran verbatim con su sha256 en manifests/e10-dispatch-authorization-sut01-v1.yaml, -sut02-v1.yaml y -sut03-v1.yaml, hay que publicarlas con un export (v101, que construyo en local y cuyo push te pediré aparte con su línea exacta) y el gate debe pasar sobre el árbol público (58 de 58 por condición) antes del primer despacho; el freeze y el análisis H5 son preguntas aparte.\"=\"APRUEBO las tres autorizaciones (Recomendada)\", \"Export público v101: ¿construyo en local el export v101 y lo verifico, sin push? Llevaría solo los tres registros de autorización (el log de exports no se exporta, y no cambia ningún workflow, así que no hay corrida rechazada que vigilar). Comparo la lista COMPLETA de pasos de validación contra la de v100 y v99, no solo la cola. El push de v101 es otra pregunta con su línea exacta. Solo tiene sentido si apruebas las tres autorizaciones arriba.\"=\"Sí, construye v101 en local (Recomendada)\". You can now continue with these answers in mind."
+  bytes: 6693
+  sha256: 77494154bf2d566d17c72f3f002a19c08d6fc1cd0e5809f9e77c03656249d134
+  received_utc: null  # the harness stamp of the answer is not available to the ORCHESTRATOR in this session; recorded_utc above is the system clock when this record was written, after the answer
+  question_stamp: null
+  chosen_option: "APRUEBO las tres autorizaciones (Recomendada)"
+  entry_kind: "the answer of the human research lead to one question that offered the issuance of the three authorizations E10-DISPATCH-SUT01-AUTH-01, E10-DISPATCH-SUT02-AUTH-01 and E10-DISPATCH-SUT03-AUTH-01 with the exact scope restated in the text above, the frozen inputs with their sha256 values, the disclosed difference (no dispatch waits for the human research lead to see the previous outcome; the controls are the locked configuration, the gate, the stop conditions of the frozen prompt and revocation) and what the issuance does not do; one answer covers the three records, so each carries the same text and hash"
+limits_and_stops: "the stop conditions of the frozen dispatch procedure prompts/frozen/ORCHESTRATOR-E10-visual-v1.md, section 4; on a stop nothing further is dispatched in this campaign under any authorization until the human research lead instructs a resumption"
+not_in_force_until: "this record is published by an export and the gate step of the measured workflow passes on the public tree; the first dispatch is recorded before it is made"
