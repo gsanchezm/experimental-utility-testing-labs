@@ -361,9 +361,10 @@ class GateTests(unittest.TestCase):
         self.assertFailsOn(state, 'second-condition-conditions-file-differs', 'the conditions file states T_R and T_e of the condition')
 
     def test_as_is_repository_state_fails_closed(self):
-        """Run the gate against this repository as it is: the START was applied on 2026-11-28 (E10-START-AUTH-01) and no dispatch authorization was issued, so with
-        placeholder ids the gate must fail on the START id, the dispatch authorization and the frozen prompt of the placeholder, while the START status,
-        the locked configuration, the thresholds stated by it and the gates that depend only on files that exist hold."""
+        """Run the gate against this repository as it is: the START was applied on 2026-11-28 (E10-START-AUTH-01) and the campaign was FROZEN on 2026-11-30
+        (E10-FREEZE-AUTH-01), so with placeholder ids the gate must fail on the START id, the dispatch authorization and the frozen prompt of the placeholder,
+        and, by design, on the status check (gate G-1: a FROZEN campaign refuses every dispatch), while the locked configuration, the thresholds stated by it
+        and the gates that depend only on files that exist hold."""
         state = base_state()
         script = os.path.join(self.work, 'as-is-gate.py')
         with open(script, 'w', encoding='utf-8') as f:
@@ -379,7 +380,8 @@ class GateTests(unittest.TestCase):
         passes = [l for l in r.stdout.splitlines() if l.startswith('PASS ')]
         for fragment in ('START row carries the campaign START authorization id', 'exactly one dispatch authorization record', 'executor prompt frozen file exists'):
             self.assertTrue(any(fragment in l for l in fails), fragment + '\n' + r.stdout)
-        for fragment in ('E10 campaign status IN_PROGRESS', 'exactly one E10 campaign START change-log row',
+        self.assertIn('FAIL E10 campaign status IN_PROGRESS: FROZEN', fails, r.stdout)   # since the campaign freeze of 2026-11-30 the status check fails by design
+        for fragment in ('exactly one E10 campaign START change-log row',
                          'locked "Campaign configuration" record exists',
                          # the locked configuration states the thresholds of the condition and names the sha256 of the calibration record
                          'states T_R and T_e of the condition once, equal to the calibration record', 'configuration names the sha256 of the calibration record'):

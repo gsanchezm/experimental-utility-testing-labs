@@ -1,0 +1,117 @@
+# manifests/e10-campaign-freeze-v1.yaml -- provenance record of the E10-visual campaign freeze (protocol/change-control-v1.md, section 7, moment 2: IN_PROGRESS -> FROZEN).
+# Modeled on manifests/e08-campaign-freeze-v1.yaml and manifests/e11-campaign-freeze-v1.yaml. A provenance record, not a second campaign-configuration record: the configuration itself stays authoritative and locked in
+# experiments/E10-visual/README.md, section "Campaign configuration" (unchanged by this freeze). ORCHESTRATOR record of operation OP-FREEZE-16 (2026-11-30 local, America/Mexico_City; the UTC date at the time of writing was 2026-11-30).
+# Immutable once committed; a correction is a new version file.
+record_class: E10_CAMPAIGN_FREEZE
+record_id: E10-FREEZE-01
+study_id: EUS-2026-001
+campaign_id: E10-visual
+operation_id: OP-FREEZE-16
+recorded_by_role: ORCHESTRATOR
+recorded_on: '2026-11-30'
+recorded_on_timezone: America/Mexico_City (the UTC date at the time of writing was 2026-11-30)
+status: RECORDED
+transition: IN_PROGRESS -> FROZEN
+previous_status: IN_PROGRESS
+new_status: FROZEN
+freeze_timestamp: "2026-11-30T10:07:02Z"  # one UTC clock reading taken when the edits were written; the commit that carries them follows it
+authorization_id: E10-FREEZE-AUTH-01
+freeze_approved_by: gilbertosanchez
+frozen_by: ORCHESTRATOR
+measured_experiment: false
+executes_anything: false
+protocol_change: false
+human_approval:
+  text_verbatim: "Your questions have been answered: \"E10-visual terminó su despacho: 4 de 4 condiciones, 200 ejecuciones, intento 1, todas importadas sin cambios (con las 1500 capturas PNG conservadas completas), auditadas (4 x 50 manifiestos; 7696 archivos listados verificados por bytes y sha256; 1500 PNG con firma e IEND; digests = GitHub; 8 archivos re-descargados y 7700 miembros comparados byte a byte; 122 comprobaciones, 0 problemas) y fusionadas en main (merge d41b22863 = HEAD, local). Public main sigue en 9c3fec3c (nada de esto es público). Reporte por condición, solo lo que permite el prompt congelado §5 (horas UTC del 2026-11-30, que es 2026-11-29 hora local): (1) E10-SUT02-WEB-VISUAL, run 46326354958 (n.º 1), despachado 00:00:40Z; jobs gate/provenance/measured = success; ejecutor exit 0; artefacto 15336447954, 100 293 404 bytes, sha256:df40810b...; 50 manifiestos; 750 PNG; condition-summary categories {\"DETECTED\": 50}. (2) E10-SUT01-WEB-PROBLEM, run 46327403713 (n.º 2), 00:11:26Z; 3 jobs success; exit 0; artefacto 15336706840, 49 271 760 bytes, sha256:74af24f5...; 50 manifiestos; 250 PNG; {\"DETECTED\": 50}. (3) E10-SUT03-WEB-IMAGE, run 46327465072 (n.º 3), 00:12:05Z; 3 jobs success; exit 0; artefacto 15336856519, 35 473 871 bytes, sha256:a6f48d78...; 50 manifiestos; 250 PNG; {\"DETECTED\": 50}. (4) E10-SUT03-WEB-SHIFT, run 46328257351 (n.º 4), 00:20:01Z; 3 jobs success; exit 0; artefacto 15337206812, 4 763 473 bytes, sha256:b0af9df6...; 50 manifiestos; 250 PNG; {\"DETECTED\": 50}. environment_type tal como se registró: SELF_HOSTED. Anomalía citada del log de cada job (igual en las 4): \"##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, ...\". Diferencia declarada (igual que E08 y E11): la identidad de cada run se commiteó al importar, no antes del siguiente despacho. No calculo tasas, no comparo entre condiciones ni SUT, no interpreto. ¿Apruebas el congelamiento E10-FREEZE-AUTH-01 (protocolo change-control-v1 §7, momento 2)? Efecto: raw-data/E10-visual/ pasa a append-only y la configuración queda inmutable. NO autoriza análisis, NO exporta nada (el export de los datos crudos y el análisis de H5 son pasos aparte que pedirán su propio sí). Mecánica: dos commits locales. (a) El congelamiento, con el modelo del commit b7ced46bd (E08), en 8 archivos (README raíz, README de E10, experiments/README, manifests/README, manifests/e10-campaign-freeze-v1.yaml con tu respuesta literal y sha256, study-manifest, protocol/CHANGELOG con 1 fila de 8 columnas, raw-data/README). (b) Un commit de prueba de 1 archivo: la prueba as-is del ejecutor de E10 pasa a esperar el rechazo del gate G-1 por FROZEN, como en E08 (commit 8e5a672d7). Ya ensayado en copia: validaciones sin diferencias antes y después, 117 pruebas OK, hash de implementación ac56ac65 sin cambio.\"=\"Sí, congela E10 (Recomendada)\". You can now continue with these answers in mind."
+  bytes: 2971
+  sha256: bc68dfd11827fbad0b429dacb9761bff3f71984c342ae7450fe8bd235d21efc7
+  received_utc: null   # the harness stamps of the dialog are not available to the ORCHESTRATOR in this session; freeze_timestamp above is the system clock when the edits were written, after the answer
+  question_stamp: null
+  chosen_options: ["Sí, congela E10 (Recomendada)"]
+  entry_kind: >
+    the answer of the human research lead to one question dialog about the freeze of E10 (the option chosen is the one the text above names); the text above is the whole stored answer. The dialog carried one question only. Like the E08 dialog, its question
+    quoted, for each of the four conditions, the counts-only condition summary of the import record verbatim (the categories object, nothing else), because the frozen dispatch prompt (section 5) allows exactly that in the report of a concluded
+    condition; those strings are part of the approval text above and of nothing else in this record, which tallies no outcome (see observed_outcomes). The dialog did not ask about the live status of the agent-instructions file (not edited by this operation).
+  what_the_question_offered:
+    option_chosen: "Sí, congela E10 (Recomendada): Registra E10-FREEZE-AUTH-01 con tu respuesta literal y aplica el congelamiento en dos commits locales (el congelamiento y la prueba); no exporta, no analiza."
+    option_not_chosen: "No congeles todavía: Dejo E10 en IN_PROGRESS con los 200 bundles importados y fusionados; revisas algo antes."
+  scope: the freeze of the E10 campaign with its four executable conditions on SUT-01 (1), SUT-02 (1) and SUT-03 (2), 200 executions, N = 50 per condition, under the authorization id above
+trigger: >
+  protocol/change-control-v1.md, section 7, moment 2: every planned run of the campaign (all ecosystems, all conditions, the recorded N) has been executed. The locked configuration plans four executable conditions,
+  one on SUT-01 (E10-SUT01-WEB-PROBLEM), one on SUT-02 (E10-SUT02-WEB-VISUAL) and two on SUT-03 (E10-SUT03-WEB-IMAGE and E10-SUT03-WEB-SHIFT), with N = 50 each (EX0001 to EX0050);
+  no other SUT has a condition in the configuration.
+pre_freeze_state:
+  canonical_head: d41b22863ac2f67f64aeef2c77ebb2155196ba7b  # the head before the freeze commit: the merge of the dispatch branch into main
+  merge_commit: d41b22863ac2f67f64aeef2c77ebb2155196ba7b
+  merge_parents: [52241852a6ec845b3ba7642de8af79e01ac9b0c2, a0266d4400a727322edf3cd972f84b95d9a8abce]
+  dispatch_branch_head: a0266d4400a727322edf3cd972f84b95d9a8abce   # branch e10-measured-dispatch, kept; its worktree was removed
+  public_main: 9c3fec3c9d5171497da837a50bd0161b439f3129   # export v101; nothing is pushed by the freeze, and the merge and the dispatch records are not public
+  e10_status_before: IN_PROGRESS
+  raw_tree_of_main_equals_raw_tree_of_the_dispatch_branch: {path: raw-data/E10-visual, tree: 666831f1338aaeaa39c74c42a4f9778b0f072d68}
+  dispatch_records_tree_equals_the_dispatch_branch: {path: manifests/e10-measured-dispatch, tree: f4e3549b3ec001838ad0f9976e45c18f56f27603}
+  configuration_section: {path: experiments/E10-visual/README.md, heading: Campaign configuration, sha256: bf7cd6179bd2bb1dbde78381b7555463c97eb274cc76546b0bd13d27716cb62d, unchanged_since_the_start: true}   # slice from the heading to the end of file, read at the START (commit b63090ac9) and now: byte-identical
+  start_record: manifests/e10-campaign-start-v1.yaml
+executions:
+  conditions: [E10-SUT01-WEB-PROBLEM, E10-SUT02-WEB-VISUAL, E10-SUT03-WEB-IMAGE, E10-SUT03-WEB-SHIFT]
+  n_per_condition: 50
+  executions_imported: 200   # SUT-01 50, SUT-02 50, SUT-03 100; attempt 1 for every condition
+  screenshots_imported: {png_files: 1500, bytes: 193524592, kept_whole_and_byte_for_byte: true}   # 750 of E10-SUT02-WEB-VISUAL, 250 each of the other three conditions (decision E10-D-20: every image of the bundle is imported)
+  dispatches: 4   # one dispatch per condition (the unit of dispatch that the frozen prompt fixes), each condition's 50 executions in one job
+  first_dispatch_recorded_utc: "2026-11-30T00:00:31Z"   # clock of the first DISPATCH_RECORDED entry (E10-SUT02-WEB-VISUAL, the pilot)
+  last_import_recorded_utc: "2026-11-30T00:32:56Z"   # dispatch-record event RUN_CONCLUDED_AND_IMPORTED of the last condition (E10-SUT03-WEB-SHIFT)
+  local_dates_of_the_imports: ['2026-11-29']   # America/Mexico_City: from 18:00 to 18:33 local
+  dispatch_authorizations: [E10-DISPATCH-SUT01-AUTH-01, E10-DISPATCH-SUT02-AUTH-01, E10-DISPATCH-SUT03-AUTH-01]
+  dispatch_records: manifests/e10-measured-dispatch/e10-sut0N.jsonl   # three records (SUT-01, SUT-02 and SUT-03), append-only, complete: each opens with RECORD_OPENED and has, per condition, DISPATCH_RECORDED (committed before the dispatch), RUN_IDENTITY_RECORDED and RUN_CONCLUDED_AND_IMPORTED
+  dispatch_tool: {operation: OP-DISPATCH-E10-04, chains: "a pilot chain for SUT-02 (one condition), then, after the mechanical go criterion decided with the dispatch plan (the pilot logged IMPORTED+COMMITTED and left no stop file), two concurrent chains, one per remaining assigned SUT (SUT-01: 1 condition; SUT-03: 2 conditions, IMAGE then SHIFT), one condition at a time within a chain", end_message: "ALL CHAINS ENDED complete", stop_files: none}
+  imports: raw-data/E10-visual/<SUT>/<condition id>__<execution id>__A1/   # each with run-manifest.json, the bundle members unchanged (with the screenshots under evidence/) and the executor records; the job-level files of each condition and its import-record.yaml in <condition id>__job__A1/; the file raw-data/E10-visual/.gitattributes (`* -text`) keeps the bytes unchanged, as in the other campaigns
+  consumed_attempts_without_bundle: []   # none: no attempt left without a bundle
+  further_attempts: []   # none: every condition is attempt 1; no further-attempt approval exists
+  ci_correction: none   # no workflow was edited while the campaign was IN_PROGRESS (no commit touched .github/workflows after the START commit b63090ac9)
+  github_measured_execution_runs: {total: 4, success: 4, failure: 0, event: workflow_dispatch for all, branch: main, run_attempt: 1 for all, run_numbers: 1 to 4}   # read from the workflow's run list at the freeze; no run is in progress or queued
+  runs:
+    E10-SUT02-WEB-VISUAL: {run_id: 46326354958, run_number: 1, import_commit: 944b455ed}
+    E10-SUT01-WEB-PROBLEM: {run_id: 46327403713, run_number: 2, import_commit: 54b0777af}
+    E10-SUT03-WEB-IMAGE: {run_id: 46327465072, run_number: 3, import_commit: b52009927}
+    E10-SUT03-WEB-SHIFT: {run_id: 46328257351, run_number: 4, import_commit: a0266d440}
+  workflow_revision_of_all_imported_runs: {file_sha256: 44bf07f07ea9d46cb13ca2b68104cc801af07a209281f12b19b9ee8913259864, public_blob: d271c7944b4dc32afb3c199ea28390d877ce6aa9, public_main: 9c3fec3c9d5171497da837a50bd0161b439f3129}   # ci-provenance.json workflow.file_sha256 and repository.sha of the 200 run directories: one value each; the locked measured_workflow_sha256 of the START record
+  hashes_stamped_by_the_gates: {e10_configuration_sha256: b7c74126181fb0e84dfeb53b52e4a6075738eda5c1628afc17220365d5b244d2, executor_implementation_sha256: ac56ac6549b5bb478b584cc17efca415b2c8a9dcd9730cdc2621094c0776a0e0, executor_prompt_sha256: 9ff9937b029ee4ab0ea165be8486caa74b772c2f28771dc3fa9bc2cb2d2fc756, agent_governance_v6_sha256: c890a9d004b2989aa9ae33a54bc68b000c47fc9e3f79d60ad0051de78b3f2a4a, calibration_record_sha256: 491cb865a2f85827cf3d21f6cd9c46492cf429a2abff1a5a80250d25f60b74b1, dispatch_authorization_sha256: {SUT-01: b6f1b2f4f230e64d466b405b45c1230cc3b8f820287455247659967c7a09cd0f, SUT-02: 0d6a1303bcb7714e937733aee687850d1db2ea97f81597c55fc3a022def1e606, SUT-03: 9dd08c5d84c6a64d0a456476c7c37cd3bb1b9b47586765afc3ea92563230fddb}}   # frozen_input_hashes of the ci-provenance of every run directory (one value each, per SUT for the authorization)
+  schema_hash_bridge: "frozen_input_hashes.run_manifest_schema_v2_sha256 is 7f4a1c27deb1b0590f2e8fa2a75e18c0f8753817ed7fb10939a2c09cb8f61826 in all 200 provenance records: the exported hash of schemas/run-manifest.schema.v2.json, whose canonical sha256 9a86cf37c4ccd2abe3368866309e18a9f9554a2330f5dceeacda6d02a2932757 the START locked (PROVIDER_NEUTRAL_PATH_ALIAS of PUBLIC-EXPORT-MANIFEST.yaml; the same pair as in the E02, E03, E08 and E11 records); not a difference of content"
+  disclosed_difference_of_the_dispatch_records: "the RUN_IDENTITY_RECORDED line of each run was committed in the import commit of that run, after the run concluded (as in the E08 and E11 records), not at the moment the run started; every DISPATCH_RECORDED line was committed before the dispatch clock reading of its condition (by 5 to 9 seconds: the git check below), and the identity line of each condition was committed no later than the dispatch line of the next condition of its SUT or at the close of the last one, which is the rule that the dispatch record states"
+audit_of_the_imports:
+  method: >
+    two read-only scripts (untracked scratch, not part of the repository): a local audit of the filesystem and of git, and a GitHub audit (GET only) with the re-download of the 8 archives; both run on main at the merge commit before any edit of the freeze
+  checks: >
+    the directories equal the expected set (50 run directories plus the job directory for each of the 4 conditions); every run manifest names campaign E10-visual, its SUT, its condition, attempt 1, environment_type, the prompt version ORCHESTRATOR-E10-visual-v1 and agent_role ORCHESTRATOR (one value each per condition),
+    and its run id equals its directory; every file each import record lists (7696 in all) exists with the listed bytes and sha256, and the files on disk are exactly the listed files plus the four import records; every one of the 1500 PNG files has a PNG signature
+    and an IEND chunk, and their count and bytes equal the import records; the ci-provenance of the 200 run directories carries one workflow hash, one repository sha and one value of each frozen input hash (the per-SUT authorization hash differs between SUTs only) and its run id equals the import record;
+    every archive equals the digest GitHub reports (8 archives re-downloaded) and every member (7700 in all: the 7696 bundle members and the 4 provenance records) equals the committed file; the raw tree and the dispatch-record tree of main equal those of the dispatch branch head;
+    in git, the range between the base and the branch head holds exactly the three record-opening commits and the four import commits, no path in it was modified, deleted or renamed except the appended dispatch records, the dispatch records only ever grew by appended lines
+    (each commit's file starts with the previous commit's bytes), each DISPATCH_RECORDED line was committed before the dispatch clock reading of its condition, no commit message carries an attribution token, and the working tree is clean under both paths with 7701 tracked files equal to the files on disk (the 7700 above and the .gitattributes file);
+    GitHub lists exactly 4 runs of the measured workflow, all success, all workflow_dispatch on main at the pinned head, run attempt 1
+  result: {run_directories: 200, job_directories: 4, files_listed_and_verified: 7696, png_files_verified: 1500, archives_redownloaded: 8, archive_members_compared: 7700, checks_passed: 122, defects: 0}   # 78 local and 44 GitHub checks
+  observed_outcomes: "workflow conclusion success in 4 of 4 runs (200 of 200 executions imported); the one anomaly each import record quotes from the job log is the GitHub notice that the actions in use target Node.js 20 and are run on Node.js 24, the same line in all 4; no tally of the run-manifest outcome or category fields is recorded here, because the frozen dispatch prompt (section 5) forbids summarizing across runs or conditions, as in the E04, E06, E07, E08 and E11 freezes (the counts-only condition summaries appear only inside the verbatim question of the approval text above, quoted as section 5 allows); the outcomes stay in the run manifests, the attempt records and the condition summaries of the import records, unanalyzed"
+effect: >
+  From this moment raw-data/E10-visual/ is append-only in the sense of raw-data/README.md: every existing raw file is immutable, and a further run may be appended only with a "run appended after campaign
+  freeze" row in protocol/CHANGELOG.md stating the reason (raw-data/README.md, rule 1). The campaign configuration record is immutable. The measured-execution workflow requires the campaign status IN_PROGRESS (gate G-1),
+  so it refuses every dispatch from the freeze on; a run appended after the freeze would need its own change-log row and a CI correction. Reopening the campaign follows protocol/change-control-v1.md, section 5 in full.
+other_edits_of_the_freeze_commit:
+  - "protocol/CHANGELOG.md: one row for this transition (after the row of the START)"
+  - "manifests/study-manifest.yaml: the E10 status line FROZEN with the transition clock reading, and a note of the operation"
+  - "status lines that the freeze makes out of date, edited with counted replacements: README.md, experiments/README.md, raw-data/README.md, the E10 README (current status, outside the Campaign configuration section)"
+  - "manifests/README.md: the rows of the E10 dispatch records and of this freeze"
+  - "no executor, workflow or prompt file changes, so the implementation hash stays ac56ac65"
+not_authorized_by_this_record:
+  - any dispatch, re-run, or run appended after the freeze
+  - any export or push, and the publication of raw-data/E10-visual/ (a separate decision, made through the export that carries it, which needs the human research lead's yes to its exact line)
+  - any change to a workflow, a protocol document other than the change log, a prompt, a SUT, or a raw file
+  - "any analysis: the E10 contribution to H5 (descriptive in weight, one dataset beside those of E08, E09 and E11, never summed) is a separate step under protocol/statistical-analysis-plan-v1.md, section 4, and starts only on its own instruction"
+  - any edit of the dashboard; the live status of the agent-instructions file is edited only in a separate commit, on its own approval
+resulting_freeze_commit: null   # a commit cannot name its own id; the commit that adds this file is the freeze commit
+next_steps:
+  - the export that publishes raw-data/E10-visual/ (about 230 MB, 7701 files, 1500 screenshots), the dispatch records, this freeze and the status lines, which needs the human research lead's yes to its exact push line (the bundles carry no host path: to be checked before the export; the pre-push gate classifies runtime identifiers as in the E05, E08 and E11 exports)
+  - the export-log entries and the post-push audit in PUBLIC-EXPORT-MANIFEST.yaml
+  - the refresh of the dashboard research-status.html (standing rule), when asked
+  - the E10 contribution to H5 (descriptive), on a separate instruction
+notes: |
+  The freeze closes the set of E10 runs of this campaign version. It introduces no sample size, exclusion rule, attribution rule, threshold, or comparison that was not already in the locked configuration.
+  No E10 result is analyzed or summarized by this record.

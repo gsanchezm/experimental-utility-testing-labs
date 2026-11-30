@@ -1,0 +1,179 @@
+{
+  "record_class": "MEASURED_EXPERIMENT",
+  "run_id": "E10-SUT01-WEB-PROBLEM__EX0034__A1",
+  "condition": "E10-SUT01-WEB-PROBLEM",
+  "execution_id": "EX0034",
+  "attempt": 1,
+  "outcome_category": "DETECTED",
+  "observed": "T_R=0.0005, T_e=0.01; catalog: status=OK, R(A,B)=0.068207, lowest r(e)=0.116179, detected=True, R(A,A2)=0.000000, false_positive=False; detected=True; baseline_false_positive=False",
+  "cause": null,
+  "attribution": "SUT",
+  "stimulus_request_sent": true,
+  "last_phase": "classification",
+  "duration_s": 4.266,
+  "steps": [
+    {
+      "phase": "starting-state",
+      "description": "the web surface and the API health answer 200; both accounts log in with the behavior the condition declares",
+      "mechanisms": [],
+      "started_at": "2026-11-30T00:15:41.193Z",
+      "outcome": "SUCCESS",
+      "observation": {
+        "web_status": 200,
+        "api_health_status": 200,
+        "activation": {
+          "standard_user": {
+            "login_status": 200,
+            "username": "standard_user",
+            "behavior": "standard",
+            "expected_behavior": "standard",
+            "token_received": true
+          },
+          "problem_user": {
+            "login_status": 200,
+            "username": "problem_user",
+            "behavior": "problem",
+            "expected_behavior": "problem",
+            "token_received": true
+          }
+        }
+      },
+      "evidence": [],
+      "finished_at": "2026-11-30T00:15:41.226Z"
+    },
+    {
+      "phase": "method",
+      "description": "captures A, B and A2 of every view, and the comparisons A against B and A against A2",
+      "mechanisms": [],
+      "started_at": "2026-11-30T00:15:41.226Z",
+      "outcome": "OBSERVED",
+      "observation": {
+        "views": [
+          {
+            "view_id": "catalog",
+            "captures": {
+              "A": {
+                "view_id": "catalog",
+                "role": "A",
+                "capture_version": "e10-capture-v1",
+                "ready_ok": true,
+                "missing_ready": [],
+                "capture_at_ms": null,
+                "doc_time_after_ms": 269,
+                "timed_ok": null,
+                "png_sha256": "d5e33f96655e26a72a358589407721774e513a4c67e7b780f4780c78d67a6064",
+                "png_size": [
+                  1280,
+                  900
+                ],
+                "label": "catalog-A",
+                "account": "standard_user",
+                "route": "/catalog",
+                "navigation_status": 200,
+                "final_url": "http://127.0.0.1:3000/catalog",
+                "evidence": {
+                  "png": "evidence/007-catalog-A-capture.png",
+                  "json": "evidence/008-catalog-A-capture.json"
+                }
+              },
+              "B": {
+                "view_id": "catalog",
+                "role": "B",
+                "capture_version": "e10-capture-v1",
+                "ready_ok": true,
+                "missing_ready": [],
+                "capture_at_ms": null,
+                "doc_time_after_ms": 1891,
+                "timed_ok": null,
+                "png_sha256": "6637d31404513e0221ae2b3e09da6e2e98be1f33a4edd4e887fa3150bcdf0991",
+                "png_size": [
+                  1280,
+                  900
+                ],
+                "label": "catalog-B",
+                "account": "problem_user",
+                "route": "/catalog",
+                "navigation_status": 200,
+                "final_url": "http://127.0.0.1:3000/catalog",
+                "evidence": {
+                  "png": "evidence/012-catalog-B-capture.png",
+                  "json": "evidence/013-catalog-B-capture.json"
+                }
+              },
+              "A2": {
+                "view_id": "catalog",
+                "role": "A2",
+                "capture_version": "e10-capture-v1",
+                "ready_ok": true,
+                "missing_ready": [],
+                "capture_at_ms": null,
+                "doc_time_after_ms": 297.69999999998254,
+                "timed_ok": null,
+                "png_sha256": "ca6f55b25649f7934cb888caa58e82882aa67e7977fff3338f70ad9919376a99",
+                "png_size": [
+                  1280,
+                  900
+                ],
+                "label": "catalog-A2",
+                "account": "standard_user",
+                "route": "/catalog",
+                "navigation_status": 200,
+                "final_url": "http://127.0.0.1:3000/catalog",
+                "evidence": {
+                  "png": "evidence/017-catalog-A2-capture.png",
+                  "json": "evidence/018-catalog-A2-capture.json"
+                }
+              }
+            },
+            "AB": {
+              "dimension_mismatch": false,
+              "width": 1280,
+              "height": 900,
+              "compared": 1152000,
+              "differing": 78575,
+              "ratio": 0.06820746527777778,
+              "node_version": "v24.22.3",
+              "options": {
+                "threshold": 0.1,
+                "includeAA": false,
+                "alpha": 0.1
+              },
+              "evidence_diff": "evidence/021-catalog-AB-diff.png"
+            },
+            "AA2": {
+              "dimension_mismatch": false,
+              "width": 1280,
+              "height": 900,
+              "compared": 1152000,
+              "differing": 0,
+              "ratio": 0.0,
+              "node_version": "v24.22.3",
+              "options": {
+                "threshold": 0.1,
+                "includeAA": false,
+                "alpha": 0.1
+              },
+              "evidence_diff": "evidence/022-catalog-AA2-diff.png"
+            }
+          }
+        ]
+      },
+      "evidence": [],
+      "finished_at": "2026-11-30T00:15:45.456Z"
+    },
+    {
+      "phase": "classification",
+      "description": "classify the comparisons by the rule of the condition",
+      "mechanisms": [],
+      "started_at": "2026-11-30T00:15:45.456Z",
+      "outcome": "OBSERVED",
+      "observation": {
+        "category": "DETECTED"
+      },
+      "evidence": [],
+      "finished_at": "2026-11-30T00:15:45.459Z"
+    }
+  ],
+  "notes": [],
+  "note": "attribution is mechanical (D-16, D-16b): TOOLING only for an exception before the stimulus request was sent; the label is carried in outcome.outcome_category of run-manifest.json and never changes a rate"
+}
