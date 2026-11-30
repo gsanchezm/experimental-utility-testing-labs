@@ -34,7 +34,8 @@ Ten cells: five markets times two surfaces (web, api). A cell is one market on o
 
 | Surface | Action | Expected outcome, read from the pinned source before execution |
 |---|---|---|
-| api | GET /api/pizzas with the market header and no language header | prices in the market currency with the market's decimals, names and descriptions in the market's default language |
+| api | GET /api/pizzas with the market header and no language header | prices in the market currency with the market's decimals, names and descriptions in **English for every market** (the route declares `Header("en")`; corrected on 2026-11-30, see experiments/E12-localization-i18n/source-reading-draft.md, section 1) |
+| api | the same request with the market's default language in the language header (what the web client sends) | prices as above, names and descriptions in the market's default language |
 | api | the same request with an explicit language header | text in that language, currency unchanged (CH with French as the case in SUT01-EV-0027) |
 | web | log in choosing the market, open the catalogue | the same currency and language, the market's required checkout fields, and a right-to-left layout for SA |
 
@@ -68,6 +69,8 @@ The exact expected strings, decimals and fields per market are fixed in a table 
 | E12-D-7 | Relation to E01 | reported in its own E12 table; the E01 level stays untouched |
 
 ## 8. Open verification items
+
+**2026-11-30:** V-1 to V-5 were read against the pinned source (experiments/E12-localization-i18n/source-reading-draft.md, section 2): V-1 to V-4 are answered there and V-5 stays open (SUT-05 is outside the accepted minimal scope). The items below keep their original text.
 
 - V-1 Where each expected outcome is observable on the web surface (the rendered currency, the translated name, the required fields, the direction of the layout), and which are observable only on the api.
 - V-2 That the market cannot be changed after login (SUT01-EV-0026), so each execution logs in again, and that a language toggle exists where the README says (CH).

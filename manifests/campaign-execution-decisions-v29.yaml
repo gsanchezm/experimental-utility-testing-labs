@@ -1,0 +1,33 @@
+# manifests/campaign-execution-decisions-v29.yaml -- decision of 2026-11-30 (UTC), round 1 of the E12 preparation (operation OP-PREP-E12; CAMPAIGN-EXECUTION-DECISIONS-29): how the sentence of SUT01-EV-0027 about the api request without a language header is treated, and the next step of the E12 preparation.
+# ORCHESTRATOR record. It starts, configures, authorizes, dispatches, freezes, and exports nothing. Immutable once committed; a correction is a new version file. Earlier rounds: -v2 to -v28 (unchanged).
+record_class: "CAMPAIGN_EXECUTION_DECISIONS"
+record_id: "CAMPAIGN-EXECUTION-DECISIONS-29"
+study_id: "EUS-2026-001"
+operation_id: "OP-PREP-E12"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-11-30"
+recorded_at_utc: "2026-11-30T17:29:45Z"
+executes_anything: false
+protocol_change: false
+supersedes: null
+evidence_basis: "experiments/E12-localization-i18n/source-reading-draft.md, section 1 (commit 61afe4ace): at the pinned SUT-01 commit 9ca37674d374e9303912e259641ee86baf3aabe1, backend/routers/catalog.py declares x_language: str = Header(\"en\", alias=\"X-Language\"), and documents/Product_Requirement_Doc.md (line 76) and docs/superpowers/plans/2026-07-19-a11y-security-chaos-users.md (line 21) state the same default; the E01 record SUT01-EV-0027 (audit branch audit/e01-sut01-omnipizza, field expected_behavior) states that the request with X-Country-Code=JP and no X-Language returns Japanese."
+human_decision:
+  given_by: the human research lead
+  channel: "answers of one question dialog in the ORCHESTRATOR's conversation (single-agent operating model of 2026-10-24 and 2026-10-25), the first of the E12 preparation"
+  sha256_convention: UTF-8 text exactly as stored, without a trailing line feed
+  question_dialog_e12_round_1:
+    transcript_stamp: null
+    transcript_stamp_note: "the harness stamp of the answer is not available to the ORCHESTRATOR in this session; recorded_at_utc above is the system clock when this file was written, after the answer"
+    bytes: 953
+    exact_text_sha256: dd65f9c1cc61d5c28f766bec6002058e866f413576248af7cd2d8f3f608cc396
+    note: the answer of the question dialog, whole; the chosen option is the decision
+    exact_text: "Your questions have been answered: \"El registro E01 SUT01-EV-0027 (congelado, SOURCE_VERIFIED) afirma que GET /api/pizzas con X-Country-Code=JP y SIN X-Language devuelve japonés. El código fijado de SUT-01 (backend/routers/catalog.py:52, Header(\"en\")), Product_Requirement_Doc.md:76 y un plan en docs/ dicen que sin cabecera sale inglés para todos los mercados. El nivel Score 3 de SUT-01 no depende de esa frase. E01 no se toca en ningún caso. ¿Cómo tratamos esa frase?\"=\"Solo registrarlo en E12 (Recomendada)\", \"Dejé 4 archivos de preparación de E12 sin commitear: source-reading-draft.md (nuevo), expected-outcomes/derive_expected.py y expected-outcomes-draft.json (nuevos, reproducibles desde el commit fijado) y una corrección de 2 líneas en design-brief-draft.md. No hay START, ni dispatch, ni publicación. ¿Qué hago ahora?\"=\"Commit local y seguir con la configuración (Recomendada)\". You can now continue with these answers in mind."
+framing_note: "The first question stated, as part of its text, that the Score 3 level of SUT-01 does not depend on the sentence of SUT01-EV-0027. That statement was the ORCHESTRATOR's and is not supported: the E01 adjudication note of the cell (derived-data/adjudication/SUT-01/adjudication.json, cell_outcomes, Localization / i18n) cites SUT01-EV-0026, SUT01-EV-0027 and SUT01-EV-0028 and describes 'server-side currency/tax/language defaults'. The E01 level is not reassessed by this record, and the answer was given under that framing; the decision E12-D-17 is therefore put again to the human research lead without that statement (record -v30 or the answer that follows it)."
+decisions:
+  - id: E12-D-17
+    subject: "treatment of the sentence of SUT01-EV-0027 about GET /api/pizzas without a language header"
+    decision: "Register it in E12 only (the first option, marked as the recommendation): E12 pre-registers the expectation read from the complete source path (English for every market), reports in its results whether the E01 sentence holds at that route, edits no E01 record, and opens no correction record and no protocol/unresolved.md entry now. Status: given under the framing described in framing_note, to be confirmed."
+  - id: E12-NEXT-STEP-1
+    subject: "next step of the E12 preparation"
+    decision: "Local commit of the four preparation files and then the drafting of experiments/E12-localization-i18n/campaign-configuration-draft.md and experiments/E12-localization-i18n/conditions-draft.json as drafts (the first option, marked as the recommendation). Commits 61afe4ace and 0e0551534."
+not_decided_in_this_round: "E12-D-8 to E12-D-16 and E12-D-18 to E12-D-21 of the configuration draft (proposed defaults), the executor, the two workflows, any DRY_RUN, the campaign START of E12, the dispatch authorization, the freeze, a correction record for E01, any public export, and every other public export: each needs its own explicit human approval or instruction."

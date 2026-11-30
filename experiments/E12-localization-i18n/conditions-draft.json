@@ -1,0 +1,356 @@
+{
+ "record": "E12-localization-i18n conditions (DRAFT-3, 2026-11-30)",
+ "state": "DRAFT. Machine-readable mirror of section 3e of experiments/E12-localization-i18n/campaign-configuration-draft.md; read by the E12 executor and, later, by the analysis. Not locked, not hashed, not an authorization. When the configuration is locked, this file and expected-outcomes/expected-outcomes-draft.json are hashed with it. Every expected value is read from the pinned SUT-01 source by expected-outcomes/derive_expected.py before any DRY_RUN; no value comes from a measured or DRY_RUN outcome.",
+ "campaign_id": "E12-localization-i18n",
+ "sut_pin": {
+  "sut_id": "SUT-01",
+  "repository": "https://github.com/gsanchezm/OmniPizza",
+  "commit": "9ca37674d374e9303912e259641ee86baf3aabe1"
+ },
+ "n_per_condition": 50,
+ "executions_total": 500,
+ "attempt_rule": "first attempt only; one dispatch per condition; no retry",
+ "viewport": {
+  "width": 1280,
+  "height": 800
+ },
+ "browser_context": {
+  "locale": "en-US",
+  "timezone": "UTC"
+ },
+ "outcome_values": {
+  "start": [
+   "START_SURFACE_NOT_READY"
+  ],
+  "cell": [
+   "OBSERVED",
+   "NOT_OBSERVED"
+  ],
+  "any": [
+   "INTERRUPTED_",
+   "STUB_NO_BUNDLE"
+  ],
+  "predicate": [
+   "NOT_APPLICABLE"
+  ],
+  "predicate_note": "a predicate that a surface cannot show is recorded NOT_APPLICABLE with its reason and left out of the conjunction; none is configured now"
+ },
+ "denominator_rule": "executions of the condition that reached the surface (not START_SURFACE_NOT_READY); early stops are reported beside the results, never added",
+ "predicate_families": {
+  "A0": "GET /api/countries (no token): the market entry equals COUNTRY_CONFIG on currency, currency_symbol, required_fields, tip_field, decimal_places, languages",
+  "A1": "GET /api/pizzas, token, X-Country-Code, no X-Language: currency fields, 12 prices, English names and descriptions",
+  "A2": "GET /api/pizzas, token, X-Country-Code, X-Language = market default: same prices, names and descriptions in that language",
+  "A3": "CH only: X-Language fr: French names and descriptions, currency unchanged",
+  "P-LANG": "html@lang equals the language after login with the market button",
+  "P-DIR": "html@dir is rtl for SA and ltr otherwise",
+  "P-NAV": "the four navigation labels equal the locale-file values",
+  "P-NAMES": "the 12 item names on /catalog equal the table names for the language",
+  "P-PRICE": "numeric value of each of the 12 rendered prices (digit shapes and separators normalized) equals the A2 price; fraction digits equal decimal_places; the glyph and the formatted string are recorded, not asserted",
+  "P-CHECKOUT": "after adding one item and opening /checkout: exactly the label test ids of the market are present with the locale-file text, the other market label ids absent",
+  "P-TOGGLE": "CH only: after lang-fr, html@lang fr and names and labels equal the French table values"
+ },
+ "cross_surface_rule": "RQ4, per market: web P-NAMES and P-PRICE against A2, reported as a separate proportion; A1 reported on its own as the route default",
+ "other_ecosystems_cells": {
+  "SUT-02": "not executed, scope and time (E01 Score 3; SUT02-EV-0020, SUT02-EV-0021)",
+  "SUT-05": "not executed, scope and time (E01 Score 3; SUT05-EV-0013 to SUT05-EV-0015)",
+  "SUT-03": "no condition configured (E01 Score 1; SUT03-EV-0027, SUT03-EV-0028, SUT03-EV-0029)",
+  "SUT-04": "no condition configured (E01 Score 0; structural scope note OTHER_STRUCTURAL_REASON: single hardcoded date-format locale; SUT04-EV-0025, SUT04-EV-0026)",
+  "SUT-06": "no condition configured (E01 Score 0; SUT06-EV-0028, SUT06-EV-0029; no structural scope note in the adjudicated matrix)"
+ },
+ "conditions": [
+  {
+   "condition_id": "E12-SUT01-API-MX",
+   "sut_id": "SUT-01",
+   "surface": "api",
+   "market": "MX",
+   "default_language": "es",
+   "currency": "MXN",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/MX"
+  },
+  {
+   "condition_id": "E12-SUT01-API-US",
+   "sut_id": "SUT-01",
+   "surface": "api",
+   "market": "US",
+   "default_language": "en",
+   "currency": "USD",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/US"
+  },
+  {
+   "condition_id": "E12-SUT01-API-CH",
+   "sut_id": "SUT-01",
+   "surface": "api",
+   "market": "CH",
+   "default_language": "de",
+   "currency": "CHF",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "A0",
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/CH"
+  },
+  {
+   "condition_id": "E12-SUT01-API-JP",
+   "sut_id": "SUT-01",
+   "surface": "api",
+   "market": "JP",
+   "default_language": "ja",
+   "currency": "JPY",
+   "decimal_places": 0,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/JP"
+  },
+  {
+   "condition_id": "E12-SUT01-API-SA",
+   "sut_id": "SUT-01",
+   "surface": "api",
+   "market": "SA",
+   "default_language": "ar",
+   "currency": "SAR",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/SA"
+  },
+  {
+   "condition_id": "E12-SUT01-WEB-MX",
+   "sut_id": "SUT-01",
+   "surface": "web",
+   "market": "MX",
+   "default_language": "es",
+   "currency": "MXN",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "P-LANG",
+    "P-DIR",
+    "P-NAV",
+    "P-NAMES",
+    "P-PRICE",
+    "P-CHECKOUT"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/MX"
+  },
+  {
+   "condition_id": "E12-SUT01-WEB-US",
+   "sut_id": "SUT-01",
+   "surface": "web",
+   "market": "US",
+   "default_language": "en",
+   "currency": "USD",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "P-LANG",
+    "P-DIR",
+    "P-NAV",
+    "P-NAMES",
+    "P-PRICE",
+    "P-CHECKOUT"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/US"
+  },
+  {
+   "condition_id": "E12-SUT01-WEB-CH",
+   "sut_id": "SUT-01",
+   "surface": "web",
+   "market": "CH",
+   "default_language": "de",
+   "currency": "CHF",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "P-LANG",
+    "P-DIR",
+    "P-NAV",
+    "P-NAMES",
+    "P-PRICE",
+    "P-CHECKOUT",
+    "P-TOGGLE"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/CH"
+  },
+  {
+   "condition_id": "E12-SUT01-WEB-JP",
+   "sut_id": "SUT-01",
+   "surface": "web",
+   "market": "JP",
+   "default_language": "ja",
+   "currency": "JPY",
+   "decimal_places": 0,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "P-LANG",
+    "P-DIR",
+    "P-NAV",
+    "P-NAMES",
+    "P-PRICE",
+    "P-CHECKOUT"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/JP"
+  },
+  {
+   "condition_id": "E12-SUT01-WEB-SA",
+   "sut_id": "SUT-01",
+   "surface": "web",
+   "market": "SA",
+   "default_language": "ar",
+   "currency": "SAR",
+   "decimal_places": 2,
+   "account": "standard_user",
+   "hypothesis_label": null,
+   "research_questions": [
+    "RQ1",
+    "RQ4"
+   ],
+   "behavior_class": "deterministic",
+   "related_evidence_ids": [
+    "SUT01-EV-0026",
+    "SUT01-EV-0027"
+   ],
+   "predicates": [
+    "P-LANG",
+    "P-DIR",
+    "P-NAV",
+    "P-NAMES",
+    "P-PRICE",
+    "P-CHECKOUT"
+   ],
+   "expected_source": "experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json#/markets/SA"
+  }
+ ],
+ "behavior_class_values": [
+  "deterministic",
+  "stochastic",
+  "time-dependent",
+  "external dependency"
+ ],
+ "behavior_class_basis": "deterministic by source reading: backend/database.py get_catalog draws at random only for the behavior a11y_glitch, which no E12 account uses; confirmed or not by the DRY_RUN rounds (the manifest carries the schema value deterministic; the confirmation by the DRY_RUN rounds is recorded in the rounds record, not in this field)",
+ "dependent_variables": {
+  "expected_locale_outcome_observed": "OBSERVED / NOT_OBSERVED per execution (cell outcome, E12-D-9); NOT_APPLICABLE at predicate level",
+  "locale_selection_controllability": "explicit selectable / implicit only / not available, one value per ecosystem and surface, criterion E12-D-21 (confirmed 2026-11-30, manifests/campaign-execution-decisions-v30.yaml): explicit selectable when the market is chosen by an explicit input and the predicates that depend on it hold; the language criterion is reported separately",
+  "cross_surface_locale_parity": "per market, web P-NAMES and P-PRICE against A2 (RQ4)"
+ },
+ "sut01_other_surfaces_cells": {
+  "android": "not executed, scope and time (E12-D-1; mobile evidence SUT01-EV-0028)",
+  "ios": "not executed, scope and time (E12-D-1; mobile evidence SUT01-EV-0028)"
+ },
+ "decisions_record": "manifests/campaign-execution-decisions-v30.yaml (E12-D-1 to E12-D-21 confirmed 2026-11-30)"
+}
