@@ -1,0 +1,31 @@
+# derived-data/E10-visual/outcomes-per-attempt.csv.provenance.yaml
+# Provenance sidecar per derived-data/README.md, rule 3 (a CSV cannot carry a leading comment block).
+# Editable by ORCHESTRATOR only (protocol/agent-governance-v6.md).
+dataset: derived-data/E10-visual/outcomes-per-attempt.csv
+dataset_sha256: eab0d7bc5d132b0e59e7138700e47a0b912e36d95594745ba8aa98d765e36c97
+campaign_id: E10-visual
+hypothesis_id: H5
+part: "one row per execution of the 200 imported bundles (50 per condition, 4 conditions), with the recorded outcome category, the category derived from the detection evidence of the bundle, the workflow outcome status, the recorded match flag, the attribution, the final thresholds, the recorded detection and baseline false-positive flags, and, per view of the condition in the order of the conditions file (joined with a vertical bar), the view identifier, its status, its detected flag, R of A against B, the lowest r(e) of its elements, R of A against A2 and its false-positive flag, with the evidence file that decided the execution"
+raw_inputs:
+  tree:
+    path: raw-data/E10-visual
+    git_tree: 666831f1338aaeaa39c74c42a4f9778b0f072d68
+    pinned_at_commit: ad864ee2bbc73c6bb046f6d83c0de7ac9d51869a
+    campaign_state: FROZEN
+  bundles: 200
+  files_read: the run manifest, the attempt record, the detection evidence file and the comparison files of each bundle and the condition summary of each condition (the category and the attribution of each run are checked against the condition summary)
+transformation_script:
+  path: analysis/h5-analysis/compute-h5-e10.js
+  version: git-blob-sha 118f05f1486bf6c6125eb22ff481c6ab6d2c2539
+  runtime: Node.js v23.6.1 (manifests/toolchain-manifest.yaml, scripting_runtime; standard library only)
+date_generated: "2026-11-30"
+date_note: local date (America/Mexico_City)
+protocol_version: v1
+correction_records_applied: []
+frozen_procedure_source: experiments/E10-visual/README.md, "Campaign configuration" (sha256 bf7cd6179bd2bb1dbde78381b7555463c97eb274cc76546b0bd13d27716cb62d, read from its heading to the end of the file)
+notes: >
+  Written by the same script as derived-data/h5-analysis/H5-e10-result.json, from the same bundles. Every column is a recorded field of a bundle or of its
+  condition summary, or the category derived from the evidence file named in the last column; none is interpreted, and no label is re-mapped. Rows follow the
+  order of the conditions file and the execution identifier. The per-view columns hold one value per view of the condition, joined with a vertical bar in the
+  order of the views of the conditions file, so a one-view condition has one value and E10-SUT02-WEB-VISUAL has three (inventory, cart, menu_open). An empty
+  cell means that the field is not recorded for that execution or view.
