@@ -1,0 +1,50 @@
+# manifests/campaign-execution-decisions-v31.yaml -- decision of 2026-11-30 (UTC), round 3 of the E12 preparation (operation OP-PREP-E12; CAMPAIGN-EXECUTION-DECISIONS-31): the decisions 6a to 6e of the E12 DRY_RUN plan, after DRY_RUN round 1, and the two status-line edits.
+# ORCHESTRATOR record. It starts, configures, authorizes, dispatches, freezes, and exports nothing. Immutable once committed; a correction is a new version file. Earlier rounds: -v2 to -v30 (unchanged).
+record_class: "CAMPAIGN_EXECUTION_DECISIONS"
+record_id: "CAMPAIGN-EXECUTION-DECISIONS-31"
+study_id: "EUS-2026-001"
+operation_id: "OP-PREP-E12"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-11-30"
+recorded_at_utc: "2026-11-30T21:33:00Z"
+executes_anything: false
+protocol_change: false
+supersedes: null
+evidence_basis: "experiments/E12-localization-i18n/dry-run-plan-draft.md, section 6 (the decisions 6a to 6e, commit 3ca08f309); manifests/e12-environment-verification-rounds-v1.yaml (DRY_RUN round 1, run 46511429764, implementation hash 7c8a1c72200c7779427bf2b56f174f1875218f4162d5ee6d8480f166c5444807, 30 of 30 executions OBSERVED, no kind 1 and no kind 2 observation; durations, sizes and the two screenshot observations of the human research lead's reading list); experiments/E12-localization-i18n/campaign-configuration-draft.md, sections 3e and 3g; experiments/E12-localization-i18n/executor/IMPLEMENTATION-NOTES.md, section 2, items 9, 12 and 14."
+human_decision:
+  given_by: the human research lead
+  channel: "answers of one question dialog in the ORCHESTRATOR's conversation (single-agent operating model of 2026-10-24 and 2026-10-25), the third of the E12 preparation; the recommendations were presented with the plan's own reasons before the dialog"
+  sha256_convention: UTF-8 text exactly as stored, without a trailing line feed
+  question_dialog_e12_round_3:
+    transcript_stamp: null
+    transcript_stamp_note: "the harness stamp of the answer is not available to the ORCHESTRATOR in this session; recorded_at_utc above is the system clock when this file was written, after the answer"
+    bytes: 1066
+    exact_text_sha256: 7f460f575ce8bf5967b129c839f0730b97a4082673de2c55594217bac8874176
+    note: "the answer of the question dialog, whole; each chosen option is the decision: the first option of the first question (adopt 6a to 6e as recommended and prepare the START package version 1, local only) and the first option of the second question (apply both status-line edits)"
+    exact_text: "Your questions have been answered: \"Decisiones 6a–6e del plan de DRY_RUN de E12: 6a sin entrada de toolchain para la lógica de predicados; 6b confirmar la frontera de inicio por superficie (sección 3g); 6c mantener watchdog 180/600 s, timeouts 30/15/15/30 s y techo de 120 min (el hash 7c8a1c72 queda intacto); 6d mantener los nombres -draft de los dos JSON (7c8a1c72 es el hash del START); 6e sin regla nueva (las dos observaciones de CH quedan como observaciones, sin predicado). ¿Adopto estas recomendaciones y preparo el paquete START v1 solo local, sin iniciar nada?\"=\"Sí a 6a–6e como recomiendas\", \"Frases de estado: en AGENT-INSTRUCTIONS.md (Regla 14) cambiar «E12 has no measured-execution workflow yet» por «E12 has its DRAFT dispatch-only measured-execution workflow, verified by a non-measured DRY_RUN round (run 46511429764, 30 of 30 OBSERVED), and is still NOT_STARTED», y en experiments/README.md línea 60 agregar la referencia al registro de la ronda 1. ¿Aplico ambas ediciones?\"=\"Sí, aplica ambas\". You can now continue with these answers in mind."
+decisions:
+  - id: E12-D-22
+    plan_item: "6a"
+    subject: "toolchain entry for the predicate logic (manifests/toolchain-manifest.yaml)"
+    decision: "No entry. The predicate logic version `e12-predicates-1` (PREDICATE_VERSION of executor/predicates.py) is bound by two records that exist: the locked Campaign configuration names it (a literal needle of gate G-10) and the implementation hash embeds the digest of predicates.py. E12 adds no third-party tool (Playwright 1.63.0 is already tools.web_runner). The toolchain manifest is not changed by E12."
+  - id: E12-D-23
+    plan_item: "6b"
+    subject: "start boundary per surface (campaign-configuration-draft.md, section 3g)"
+    decision: "Confirmed as written, for the lock in the START text. api: GET /health answers 200 and the login of the documented account returns a token; a failure there is START_SURFACE_NOT_READY, outside the denominator and reported beside. web: the api health answers 200, the web root loads and the login screen is attached; the market selection with the real market button and the login that follows are the mechanism under test (E12-D-21), so a login that does not reach /catalog is a NOT_OBSERVED with every catalog predicate reported, never an exclusion. DRY_RUN round 1 had no START_SURFACE_NOT_READY in 30 executions."
+  - id: E12-D-24
+    plan_item: "6c"
+    subject: "executor watchdog, timeouts and the ceiling of the measured job"
+    decision: "Kept as they stand and locked at the START: watchdog 180 s per api execution and 600 s per web execution (executor/config.py WATCHDOG_S), timeouts navigation 30 s, action 15 s, settle 15 s, HTTP 30 s, measured-execution job ceiling 120 minutes, gate and provenance jobs 10 minutes. Basis, from DRY_RUN round 1 and never from an outcome: an api execution took 0.007 to 0.015 s, a web execution 1.75 to 5.23 s, the projected wall time of 50 executions is about 0.7 s (api) and 1.5 to 4.5 minutes (web) plus about 1.5 minutes of provisioning. Disclosed: at the watchdog value the arithmetic worst case of fifty web executions is 500 minutes, above both the 120-minute ceiling and the 360 minutes that a hosted job cannot exceed; the step timeouts of 15 to 30 s act long before the watchdog, so that case is not reachable in practice, and a job that reaches the ceiling is a stop condition of the frozen dispatch procedure, never a result and never an exclusion. No executor file changes, so the implementation hash 7c8a1c72 stays the hash of the last DRY_RUN. The TIMEOUT_POLICY text of the measured workflow and the comment above its ceiling, which said that the values were PROVISIONAL until the START, are corrected to state these values as locked (no value, step, input or gate changes), as E10 did; the comment at executor/executor/config.py line 39 is left because a change to an executor file changes the hash."
+    alternative_not_chosen: "A tighter watchdog of 60 s (api) and 120 s (web), whose worst case of 100 minutes lies within the ceiling; it would change config.py and so the implementation hash, and would need an export and a DRY_RUN round 2."
+  - id: E12-D-25
+    plan_item: "6d"
+    subject: "file names of the two JSON inputs"
+    decision: "The -draft names are kept through the START (conditions-draft.json and expected-outcomes/expected-outcomes-draft.json), so that the hash of DRY_RUN round 1 is the hash locked at the START and no further round is needed; both files are inside the digest block of run-condition.sh. E10 locked conditions-draft.json in the same way."
+  - id: E12-D-26
+    plan_item: "6e"
+    subject: "what a kind 2 outcome means"
+    decision: "No new rule: none occurred in round 1, and in the measured run E12-D-9 and the triage rule govern as they stand (a NOT_OBSERVED with its failing predicate ids, no cause inferred, no exclusion, nothing changed in an expected value, a predicate or the normalizer). The two observations of the CH screenshot after the toggle to fr (the price read '10.16 CHF' where the de page reads 'CHF 10.16', and the German cart toast still on screen over the French page) stay observations with no kind assigned: no predicate evaluates them, and none is added after seeing a capture, because the predicates are pre-registered; the measured CH screenshots will show them again, and they may be reported descriptively from those screenshots."
+status_line_edits:
+  decision: "Both edits applied on the same answer: AGENT-INSTRUCTIONS.md (Rule 14), the phrase 'E12 has no measured-execution workflow yet' replaced by 'E12 has its DRAFT dispatch-only measured-execution workflow, verified by a non-measured DRY_RUN round (run 46511429764, 30 of 30 OBSERVED), and is still NOT_STARTED'; experiments/README.md, 'Current state' paragraph, the reference to manifests/e12-environment-verification-rounds-v1.yaml added after 'E12 has not been executed and has no raw-data'."
+test_correction_disclosed: "While preparing the START package the executor tests were run with PyYAML on the path for the first time since the commit 59ecfebbc: the test of the measured gate against the repository as it is (GateExecutionTests) still asserted that the three controlled-instance gates FAIL, which was true before that commit and not after it. Without PyYAML that class is skipped (a skip is not a pass), so the earlier statement '103 tests OK' covered it as skipped. The assertion is corrected in a test file, which the implementation hash does not cover."
+not_decided_in_this_round: "The campaign START of E12 and its authorization id (E12-START-AUTH-01 is only a proposal), the lock of the Campaign configuration, the freeze of the dispatch procedure prompt, the dispatch authorization E12-DISPATCH-SUT01-AUTH-01 (ten dispatches, 500 executions), any dispatch, the campaign freeze, the analysis, and every public export (the next one, v105, needs the human research lead's yes to its exact push line): each needs its own explicit human approval."

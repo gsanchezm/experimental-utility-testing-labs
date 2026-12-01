@@ -334,16 +334,25 @@ class MeasuredWorkflowTests(unittest.TestCase):
         self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', 'e12-further-attempt-approval-*')), [])
         self.assertEqual(glob.glob(os.path.join(REPO, 'prompts', 'frozen', 'ORCHESTRATOR-E12-*')), [])
 
-    def test_the_controlled_instance_status_is_fail_closed_and_lists_the_ten_conditions(self):
-        """No environment-verification run exists yet: every condition is NOT_VERIFIED and needs re-verification (updated from the DRY_RUN rounds)."""
+    def test_the_controlled_instance_status_records_the_verified_round_and_lists_the_ten_conditions(self):
+        """Round 1 (run 46511429764, DRY_RUN) verified all ten conditions: every entry is CONTROLLED / VERIFIED with that run id, the implementation hash and the SELF_HOSTED environment, and names the rounds record that holds the run (updated from the DRY_RUN rounds; before round 1 every entry was NOT_VERIFIED and fail-closed)."""
         t = read(os.path.join(REPO, 'experiments', 'E12-localization-i18n', 'controlled-instance-status.yaml'))
+        rounds = read(os.path.join(REPO, 'manifests', 'e12-environment-verification-rounds-v1.yaml'))
         ids = [c['condition_id'] for c in conditions()]
+        run_id, impl = '46511429764', '7c8a1c72200c7779427bf2b56f174f1875218f4162d5ee6d8480f166c5444807'
         self.assertEqual(re.findall(r'^  (E12-SUT01-[A-Z]+-[A-Z]{2}):$', t, re.M), ids)
-        self.assertEqual(re.findall(r'^    status: (\S+)$', t, re.M), ['NOT_VERIFIED'] * 10)
-        self.assertEqual(re.findall(r'^      status: (\S+)$', t, re.M), ['NOT_VERIFIED'] * 10)
-        self.assertEqual(re.findall(r'^    reverification_required: (\S+)$', t, re.M), ['true'] * 10)
-        self.assertEqual(re.findall(r'^      run_id: (\S+)$', t, re.M), ['null'] * 10)
-        self.assertNotRegex(t, r'status: (?:CONTROLLED|VERIFIED)\b')
+        self.assertEqual(re.findall(r'^    status: (\S+)$', t, re.M), ['CONTROLLED'] * 10)
+        self.assertEqual(re.findall(r'^      status: (\S+)$', t, re.M), ['VERIFIED'] * 10)
+        self.assertEqual(re.findall(r'^    reverification_required: (\S+)$', t, re.M), ['false'] * 10)
+        self.assertEqual(re.findall(r'^      run_id: (\S+)$', t, re.M), [run_id] * 10)
+        self.assertEqual(re.findall(r'^      environment_type: (\S+)$', t, re.M), ['SELF_HOSTED'] * 10)
+        self.assertEqual(re.findall(r'^      record_class: (\S+)$', t, re.M), ['DRY_RUN'] * 10)
+        self.assertEqual(re.findall(r'^      implementation_run_condition_sha256: (\S+)$', t, re.M), [impl] * 10)
+        self.assertIn('verification_record: manifests/e12-environment-verification-rounds-v1.yaml', t)
+        # the run, its hash and its conclusion are recorded in the rounds record the status points to
+        self.assertIn('id: ' + run_id, rounds)
+        self.assertIn('executor_implementation_sha256: ' + impl, rounds)
+        self.assertIn('run_conclusion: success', rounds)
         self.assertIn('campaign_status: NOT_STARTED', t)
         self.assertIn('ORCHESTRATOR-E12-localization-i18n-v1', t)
 
@@ -354,7 +363,10 @@ class MeasuredWorkflowTests(unittest.TestCase):
         self.assertIn('overwrite: false', t)
         self.assertIn('OUTPUT_DIR: raw-data/E12-localization-i18n/${{ inputs.assigned_sut }}/${{ inputs.condition_id }}', t)
         self.assertIn('timeout-minutes: 120', t)
-        self.assertIn('PROVISIONAL', t)
+        # the time budgets are locked by decision E12-D-24 (the text no longer calls them provisional), and a job at its ceiling is a stop condition
+        self.assertNotIn('PROVISIONAL', t)
+        self.assertIn('locked at the START by decision E12-D-24', t)
+        self.assertIn('a job that reaches its ceiling is a stop condition of the frozen dispatch procedure, never a result', t)
 
     def test_a_measured_job_reads_only_its_own_raw_data_subtree(self):
         t = read(MEASURED)
@@ -394,11 +406,13 @@ class GateExecutionTests(unittest.TestCase):
                      'executor implementation exists and equals the locked hash', 'run-manifest schema v2 present with the v2 id',
                      'Playwright pin of the executor requirements equals PLAYWRIGHT_PIN of the executor and tools.web_runner of the toolchain manifest',
                      'SUT has pinned commits for the E12 surface components in the manifest',
-                     'the conditions file names the commit that the SUT manifest pins (sut_pin.commit equals the pinned commit of every surface component)'):
+                     'the conditions file names the commit that the SUT manifest pins (sut_pin.commit equals the pinned commit of every surface component)',
+                     # DRY_RUN round 1 (run 46511429764) verified the ten conditions: the controlled-instance gates hold since the status file records it
+                     'controlled instance status CONTROLLED', 'GitHub Actions environment verification VERIFIED', 'no provisioning change awaiting re-verification',
+                     'environment_type SELF_HOSTED (never PUBLIC_HOSTED for an E12 condition)'):
             self.assertEqual(res.get(name), 'PASS', name)
         for name in ('E12 campaign status IN_PROGRESS', 'exactly one E12 campaign START change-log row', 'locked "Campaign configuration" record exists',
-                     'exactly one dispatch authorization record of the assigned SUT names the dispatch authorization id', 'executor prompt frozen file exists',
-                     'controlled instance status CONTROLLED', 'GitHub Actions environment verification VERIFIED', 'no provisioning change awaiting re-verification'):
+                     'exactly one dispatch authorization record of the assigned SUT names the dispatch authorization id', 'executor prompt frozen file exists'):
             self.assertEqual(res.get(name), 'FAIL', name)
 
     def test_the_measured_gate_refuses_a_condition_that_is_not_in_the_conditions_file_and_a_wrong_sut(self):

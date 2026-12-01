@@ -1,4 +1,5 @@
-# E12 Measured Execution -- DRAFT (operation OP-PREP-E12). Not frozen, not locked, not dispatched.
+# E12 Measured Execution (operation OP-PREP-E12). The sha256 of this file is named in the locked "Campaign configuration" of
+# experiments/E12-localization-i18n/README.md at the campaign START (gate G-9); a change after the START needs a change-control row first.
 # Study EUS-2026-001 (Experimental Utility of Software-Testing Laboratory Ecosystems).
 # Authored by the ORCHESTRATOR under CAMPAIGN-CI-WRITE-AUTH-01 (the agent-instructions file, "Campaign CI/CD infrastructure
 # for E02 and E04-E12"), for E12-localization-i18n only.
@@ -8,8 +9,8 @@
 # its fifty executions EX0001 to EX0050, sequentially, on one shared instance (one api execution is the requests A0, A1, A2 and, for the
 # market CH, A3; one web execution is a login with the real market button in a fresh browser context, the catalog reads, one item added, the
 # checkout page and, for CH, the French toggle). It FAILS CLOSED: the gate job verifies every frozen input and campaign gate against the
-# checked-out repository before the measured job may start. As of its creation E12 is NOT_STARTED, has no START record, no locked
-# configuration, no dispatch authorization, no controlled-instance verification, and no frozen dispatch prompt, so this workflow cannot
+# checked-out repository before the measured job may start. Until the campaign START (its record, its change-log row and the locked
+# configuration), the frozen dispatch prompt and a dispatch authorization of the human research lead all exist, this workflow cannot
 # execute a measured condition. That is the intended state.
 #
 # Attempt model: one dispatch, one job, fifty executions. Attempt 1 runs EX0001 to EX0050 under the dispatch authorization; GitHub-native
@@ -93,7 +94,7 @@ env:
   RECORD_CLASS: MEASURED_EXPERIMENT
   ARTIFACT_RETENTION_DAYS: "90"
   EXPECTED_EXECUTIONS: "50"
-  TIMEOUT_POLICY: "job timeout-minutes as declared (measured-execution job 120 minutes, PROVISIONAL until the START; gate and provenance jobs 10 minutes); executor watchdog 180 s per api execution and 600 s per web execution (PROVISIONAL until the START); no step retry; no automatic re-run"
+  TIMEOUT_POLICY: "job timeout-minutes as declared (measured-execution job 120 minutes, locked at the START by decision E12-D-24; gate and provenance jobs 10 minutes); executor watchdog 180 s per api execution and 600 s per web execution (locked at the START by decision E12-D-24); a job that reaches its ceiling is a stop condition of the frozen dispatch procedure, never a result; no step retry; no automatic re-run"
   RETRY_POLICY: "none: one job per dispatch; attempt 1 under the dispatch authorization; a further attempt only under a further-attempt approval record (G-E12-A2); github.run_attempt must be 1"
   CONCURRENCY_POLICY: "one run per condition at a time; never cancel in progress"
 
@@ -452,9 +453,8 @@ jobs:
     needs: [gate, provenance]
     if: ${{ needs.gate.outputs.all_gates_passed == 'true' }}
     runs-on: ubuntu-24.04
-    # Ceiling for one condition (fifty executions on one shared instance). PROVISIONAL: it is set from the durations of the DRY_RUN rounds
-    # before the START (a decision of the human research lead, experiments/E12-localization-i18n/dry-run-plan-draft.md); once the
-    # configuration is locked with the hash of this file, it is never raised.
+    # Ceiling for one condition (fifty executions on one shared instance). Decided from the durations of DRY_RUN round 1, never from an
+    # outcome (E12-D-24, manifests/campaign-execution-decisions-v31.yaml) and locked with the hash of this file at the START; it is never raised.
     timeout-minutes: 120
     steps:
       - name: Check out common frozen inputs and only the assigned SUT's raw-data subtree

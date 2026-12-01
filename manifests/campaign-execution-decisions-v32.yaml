@@ -1,0 +1,38 @@
+# manifests/campaign-execution-decisions-v32.yaml -- correction record of 2026-11-30 (UTC) to manifests/campaign-execution-decisions-v31.yaml (operation OP-PREP-E12; CAMPAIGN-EXECUTION-DECISIONS-32).
+# ORCHESTRATOR record. It carries NO new human answer and decides nothing; it corrects statements of v31 that the ORCHESTRATOR wrote and a later check found inaccurate or unverified. v31 stays as committed (a correction is a new version file). It starts, configures, authorizes, dispatches, freezes and exports nothing.
+record_class: "CAMPAIGN_EXECUTION_DECISIONS"
+record_id: "CAMPAIGN-EXECUTION-DECISIONS-32"
+study_id: "EUS-2026-001"
+operation_id: "OP-PREP-E12"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-11-30"
+recorded_at_utc: "2026-11-30T21:53:22Z"
+recorded_at_utc_note: "read from the system clock when this file was written"
+executes_anything: false
+protocol_change: false
+supersedes: null
+corrects: "manifests/campaign-execution-decisions-v31.yaml"
+human_decision: null
+corrections:
+  - id: C-1
+    subject: "recorded_at_utc of v31"
+    statement_in_v31: "recorded_at_utc: 2026-11-30T21:33:00Z"
+    finding: "that value was typed, not read from a clock. The file system shows the file of v31 created and last modified at 2026-11-30T21:31:16Z, and the commit that holds it is stamped 2026-11-30T21:46:43Z (15:46:43-06:00). The answer it records was given before the file was written."
+    correct_value: "written 2026-11-30T21:31:16Z (file system time), committed 2026-11-30T21:46:43Z"
+  - id: C-2
+    subject: "E12-D-24: the correction of the wording of the measured workflow"
+    statement_in_v31: "E12-D-24 says that the TIMEOUT_POLICY text of the measured workflow and the comment above its ceiling 'are corrected to state these values as locked ... as E10 did'."
+    finding: "the human research lead's answer adopted decision 6c as it was presented: keep the watchdog 180 s and 600 s, the timeouts 30, 15, 15 and 30 s and the 120-minute ceiling, with the implementation hash 7c8a1c72 intact. The presentation did not mention an edit of .github/workflows/e12-measured-execution.yml. That edit (commit 58e66432d: the header comments, the TIMEOUT_POLICY string and the comment above the ceiling; no value, step, input or gate changed; sha256 f1e2df06... -> 20080b28...) is a preparation correction of the ORCHESTRATOR under CAMPAIGN-CI-WRITE-AUTH-01, which v31 wrongly presents as part of the decision."
+    consequence: "the edit is put to the human research lead as its own item in manifests/e12-campaign-start-package-v1.yaml (OPEN-1), together with the clause of experiments/E12-localization-i18n/dry-run-plan-draft.md, section 5, 'a further round is needed when ... the implementation hash or a workflow changes'. The verification workflow, which round 1 ran, and every executor file are unchanged; the measured workflow was never run in a DRY_RUN."
+  - id: C-3
+    subject: "E12-D-24: the reason given for keeping the budgets"
+    statement_in_v31: "'the step timeouts of 15 to 30 s act long before the watchdog, so that case is not reachable in practice'"
+    finding: "read from sut01_web.py, sut01_api.py, web.py and config.py: if every step stalled until its timeout, one web execution would take about 300 s (about 405 s for CH) and one api execution about 150 s (180 s for CH), so fifty could take up to about 250 minutes (338 for CH) on the web and 125 minutes (150 for CH) on the api, more than the 120-minute ceiling; the watchdog values (600 s and 180 s) lie above those sums and are a backstop, not the bound that acts first. The ceiling is reached when executions average 144 s, about 27 times the slowest web execution observed (5.23 s) and some 10,000 times the slowest api execution (0.015 s). The decision itself (keep the values) is unchanged; its stated reason is replaced by these numbers, which the START text and the START package now carry."
+  - id: C-4
+    subject: "E12-D-24: the comment about provisional budgets"
+    statement_in_v31: "'the comment at executor/executor/config.py line 39 is left'"
+    finding: "the comment is at line 38 (above the assignment of WATCHDOG_S at line 39); item 12 of executor/IMPLEMENTATION-NOTES.md also says the budgets are PROVISIONAL. Both are left as they are (a change to a Python file of the executor changes the implementation hash; the notes are not digest-covered) and the locked configuration text names them as superseded."
+  - id: C-5
+    subject: "the status phrase of the agent-instructions file"
+    statement: "the phrase applied to AGENT-INSTRUCTIONS.md, Rule 14, on the human research lead's yes ('E12 has its DRAFT dispatch-only measured-execution workflow, verified by a non-measured DRY_RUN round ...') can be read as saying that the measured workflow was verified. Round 1 ran the environment-verification workflow; the measured workflow has not run, and its header no longer says DRAFT since commit 58e66432d."
+    consequence: "a corrected phrase is offered to the human research lead for approval; AGENT-INSTRUCTIONS.md is not edited again without it."

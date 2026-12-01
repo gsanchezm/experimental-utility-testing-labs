@@ -1,0 +1,35 @@
+# manifests/campaign-execution-decisions-v33.yaml -- decision of 2026-11-30 (UTC), round 4 of the E12 preparation (operation OP-PREP-E12; CAMPAIGN-EXECUTION-DECISIONS-33): the points OPEN-1 and OPEN-6 of the E12 START package.
+# ORCHESTRATOR record. It starts, configures, authorizes, dispatches, freezes, and exports nothing. Immutable once committed; a correction is a new version file. Earlier rounds: -v2 to -v32 (unchanged).
+record_class: "CAMPAIGN_EXECUTION_DECISIONS"
+record_id: "CAMPAIGN-EXECUTION-DECISIONS-33"
+study_id: "EUS-2026-001"
+operation_id: "OP-PREP-E12"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-11-30"
+recorded_at_utc: "2026-11-30T21:57:41Z"
+recorded_at_utc_note: "read from the system clock when this file was written, after the answer"
+executes_anything: false
+protocol_change: false
+supersedes: null
+evidence_basis: "manifests/e12-campaign-start-package-v1.yaml (open_items OPEN-1 and OPEN-6 and the disclosures on the edit of the measured workflow and on the status phrase); manifests/campaign-execution-decisions-v32.yaml (corrections C-2 and C-5); experiments/E12-localization-i18n/dry-run-plan-draft.md, section 5."
+human_decision:
+  given_by: the human research lead
+  channel: "answers of one question dialog in the ORCHESTRATOR's conversation (single-agent operating model of 2026-10-24 and 2026-10-25), the fourth of the E12 preparation"
+  sha256_convention: UTF-8 text exactly as stored, without a trailing line feed
+  question_dialog_e12_round_4:
+    transcript_stamp: null
+    transcript_stamp_note: "the harness stamp of the answer is not available to the ORCHESTRATOR in this session"
+    bytes: 1437
+    exact_text_sha256: f400b685c5a0edbc93b8101b7849865631d164a78986d61b0d8fd6daa181aa22
+    note: "the answer of the question dialog, whole; each chosen option is the decision: the first option of the first question (accept the text-only change, no round 2) and the first option of the second question (apply the corrected phrase)"
+    exact_text: "Your questions have been answered: \"OPEN-1 del paquete START de E12: después de la ronda 1 de DRY_RUN edité solo el TEXTO del workflow medido e12-measured-execution.yml (comentarios de cabecera, la cadena TIMEOUT_POLICY y el comentario del techo; ningún valor, paso, entrada ni gate cambió; sha256 f1e2df06… a 20080b28…). El plan de DRY_RUN (sección 5) dice que hace falta otra ronda cuando 'cambia un workflow'. La ronda 1 corrió el workflow de verificación, que no cambió, y ningún DRY_RUN ejecuta el workflow medido, así que una ronda 2 no probaría esa edición; la prueba real es que GitHub acepte el archivo exportado y que pase el lint del workflow de validación. ¿Qué hago?\"=\"Aceptar el cambio de texto, sin ronda 2\", \"OPEN-6: la frase que apliqué en AGENT-INSTRUCTIONS.md (Regla 14) dice que E12 'has its DRAFT dispatch-only measured-execution workflow, verified by a non-measured DRY_RUN round', y puede leerse como que el workflow medido fue verificado. La ronda 1 corrió el workflow de verificación; el medido no ha corrido. La frase corregida sería: 'E12 has its dispatch-only environment-verification and measured-execution workflows (the measured one has not run), its executor was verified by one non-measured DRY_RUN round (run 46511429764, 30 of 30 executions OBSERVED), and it is still NOT_STARTED'. ¿La aplico en AGENT-INSTRUCTIONS.md?\"=\"Sí, aplica la frase corregida\". You can now continue with these answers in mind."
+decisions:
+  - id: E12-D-27
+    package_item: "OPEN-1"
+    subject: "the edit of the measured workflow after DRY_RUN round 1 (commit 58e66432d: header comments, the TIMEOUT_POLICY string and the comment above the ceiling; sha256 f1e2df06... -> 20080b28...)"
+    decision: "Accepted as a text-only change, with no DRY_RUN round 2. The clause of the DRY_RUN plan, section 5 ('a further round is needed when ... the implementation hash or a workflow changes'), is read as not applying to this edit: DRY_RUN round 1 ran the verification workflow (unchanged), no DRY_RUN executes the measured workflow, and no value, step, input or gate of it changed. The implementation hash 7c8a1c72 stays the hash to lock. The edit is tested by GitHub's parse of the exported file and the lint of the validation workflow, which the ORCHESTRATOR reads after the export that publishes it, before the START locks the sha256 of the file."
+  - id: E12-D-28
+    package_item: "OPEN-6"
+    subject: "the status phrase of the agent-instructions file, Rule 14"
+    decision: "The corrected phrase is applied in AGENT-INSTRUCTIONS.md in place of the one applied on 2026-11-30 under manifests/campaign-execution-decisions-v31.yaml: 'E12 has its dispatch-only environment-verification and measured-execution workflows (the measured one has not run), its executor was verified by one non-measured DRY_RUN round (run 46511429764, 30 of 30 executions OBSERVED), and it is still NOT_STARTED'."
+not_decided_in_this_round: "The public export v105 and its push line, the campaign START of E12 (E12-START-AUTH-01 is only a proposal) and the lock of its Campaign configuration, the freeze of the dispatch procedure prompt, the dispatch authorization E12-DISPATCH-SUT01-AUTH-01, any dispatch, the campaign freeze and the analysis: each needs its own explicit human approval."
