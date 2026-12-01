@@ -328,11 +328,9 @@ class MeasuredWorkflowTests(unittest.TestCase):
                        "expected_outcomes_sha256: ${{ steps.gates.outputs.expected_outcomes_sha256 }}", "'expected_outcomes_sha256': exp_sha",
                        "'expected_outcomes_file_sha256': e['PROV_EXPECTED_OUTCOMES_SHA256']", "VAL_SURFACE: ${{ needs.gate.outputs.surface }}"):
             self.assertIn(needle, t)
-        # E12 is NOT_STARTED: no START record, no dispatch authorization, no further-attempt approval and no frozen prompt exist (updated at the START)
-        self.assertFalse(os.path.exists(os.path.join(REPO, 'manifests', 'e12-campaign-start-v1.yaml')))
+        # the START was applied on 2026-12-01 and authorized no dispatch: no dispatch authorization or further-attempt approval exists
         self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', 'e12-dispatch-authorization-*')), [])
         self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', 'e12-further-attempt-approval-*')), [])
-        self.assertEqual(glob.glob(os.path.join(REPO, 'prompts', 'frozen', 'ORCHESTRATOR-E12-*')), [])
 
     def test_the_controlled_instance_status_records_the_verified_round_and_lists_the_ten_conditions(self):
         """Round 1 (run 46511429764, DRY_RUN) verified all ten conditions: every entry is CONTROLLED / VERIFIED with that run id, the implementation hash and the SELF_HOSTED environment, and names the rounds record that holds the run (updated from the DRY_RUN rounds; before round 1 every entry was NOT_VERIFIED and fail-closed)."""
@@ -353,7 +351,7 @@ class MeasuredWorkflowTests(unittest.TestCase):
         self.assertIn('id: ' + run_id, rounds)
         self.assertIn('executor_implementation_sha256: ' + impl, rounds)
         self.assertIn('run_conclusion: success', rounds)
-        self.assertIn('campaign_status: NOT_STARTED', t)
+        self.assertIn('campaign_status: IN_PROGRESS', t)
         self.assertIn('ORCHESTRATOR-E12-localization-i18n-v1', t)
 
     def test_the_executor_is_run_only_on_the_locked_hash_with_no_executions_override_and_the_artifact_is_immutable(self):
@@ -386,11 +384,13 @@ class MeasuredWorkflowTests(unittest.TestCase):
 
 @unittest.skipUnless(have_yaml(), 'PyYAML is not available: the gate scripts are not executed (a skip is not a pass)')
 class GateExecutionTests(unittest.TestCase):
-    """The gate scripts run for real against the repository as it is now (E12 NOT_STARTED)."""
+    """The gate scripts run for real against the repository as it is: the START was applied on 2026-12-01 (E12-START-AUTH-01) and no dispatch authorization was issued, so with
+    placeholder ids the gate must fail on the START id, the dispatch authorization and the frozen prompt of the placeholder, while the START status, the locked
+    configuration and the gates that depend only on files that exist hold."""
 
     def measured_env(self, **over):
-        env = {'GATE_CONDITION_ID': 'E12-SUT01-API-MX', 'GATE_ASSIGNED_SUT': 'SUT-01', 'GATE_CAMPAIGN_START_AUTHORIZATION_ID': 'E12-START-AUTH-01',
-               'GATE_DISPATCH_AUTHORIZATION_ID': 'E12-DISPATCH-SUT01-AUTH-01', 'GATE_EXECUTOR_PROMPT_VERSION': PROMPT,
+        env = {'GATE_CONDITION_ID': 'E12-SUT01-API-MX', 'GATE_ASSIGNED_SUT': 'SUT-01', 'GATE_CAMPAIGN_START_AUTHORIZATION_ID': 'E12-START-AUTH-PLACEHOLDER',
+               'GATE_DISPATCH_AUTHORIZATION_ID': 'E12-DISPATCH-SUT01-AUTH-PLACEHOLDER', 'GATE_EXECUTOR_PROMPT_VERSION': PROMPT,
                'GATE_EXECUTOR_IMPLEMENTATION_SHA256': sha256(os.path.join(EXECUTOR, 'run-condition.sh')), 'GATE_ATTEMPT': '1', 'GATE_FIRST_EXECUTION': '1'}
         env.update(over)
         return env
@@ -411,9 +411,18 @@ class GateExecutionTests(unittest.TestCase):
                      'controlled instance status CONTROLLED', 'GitHub Actions environment verification VERIFIED', 'no provisioning change awaiting re-verification',
                      'environment_type SELF_HOSTED (never PUBLIC_HOSTED for an E12 condition)'):
             self.assertEqual(res.get(name), 'PASS', name)
-        for name in ('E12 campaign status IN_PROGRESS', 'exactly one E12 campaign START change-log row', 'locked "Campaign configuration" record exists',
-                     'exactly one dispatch authorization record of the assigned SUT names the dispatch authorization id', 'executor prompt frozen file exists'):
+        for name in ('the START row carries the campaign START authorization id', 'START record exists and names the campaign and the authorization id',
+                     'exactly one dispatch authorization record of the assigned SUT names the dispatch authorization id'):
             self.assertEqual(res.get(name), 'FAIL', name)
+        for name in ('E12 campaign status IN_PROGRESS', 'exactly one E12 campaign START change-log row', 'locked "Campaign configuration" record exists',
+                     'configuration names the condition', 'configuration names run-manifest schema v2', 'configuration names the executor prompt version',
+                     'configuration names the executor implementation hash', 'configuration names N = 50 executions of the condition',
+                     'configuration states that E12 has no hypothesis label (every comparison is EXPLORATORY)',
+                     'configuration names the sha256 of the conditions file', 'configuration names the sha256 of the expected-outcomes file',
+                     'configuration names the pinned commit of every E12 surface component of the assigned SUT',
+                     'configuration names the sha256 of the measured workflow file (workflow revision)', 'the configuration states that E12 uses no canonical scenario',
+                     'configuration names the predicate logic version of the executor', 'executor prompt frozen file exists'):
+            self.assertEqual(res.get(name), 'PASS', name)
 
     def test_the_measured_gate_refuses_a_condition_that_is_not_in_the_conditions_file_and_a_wrong_sut(self):
         step = step_texts(read(MEASURED))[GATE_STEP_MEASURED]
