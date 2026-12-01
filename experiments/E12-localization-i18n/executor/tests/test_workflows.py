@@ -328,8 +328,8 @@ class MeasuredWorkflowTests(unittest.TestCase):
                        "expected_outcomes_sha256: ${{ steps.gates.outputs.expected_outcomes_sha256 }}", "'expected_outcomes_sha256': exp_sha",
                        "'expected_outcomes_file_sha256': e['PROV_EXPECTED_OUTCOMES_SHA256']", "VAL_SURFACE: ${{ needs.gate.outputs.surface }}"):
             self.assertIn(needle, t)
-        # the START was applied on 2026-12-01 and authorized no dispatch: no dispatch authorization or further-attempt approval exists
-        self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', 'e12-dispatch-authorization-*')), [])
+        # the START was applied on 2026-12-01 and the dispatch authorization E12-DISPATCH-SUT01-AUTH-01 was issued the same day (one record, SUT-01, version 1): no further-attempt approval exists
+        self.assertEqual(sorted(os.path.basename(p) for p in glob.glob(os.path.join(REPO, 'manifests', 'e12-dispatch-authorization-*'))), ['e12-dispatch-authorization-sut01-v1.yaml'])
         self.assertEqual(glob.glob(os.path.join(REPO, 'manifests', 'e12-further-attempt-approval-*')), [])
 
     def test_the_controlled_instance_status_records_the_verified_round_and_lists_the_ten_conditions(self):
@@ -384,8 +384,8 @@ class MeasuredWorkflowTests(unittest.TestCase):
 
 @unittest.skipUnless(have_yaml(), 'PyYAML is not available: the gate scripts are not executed (a skip is not a pass)')
 class GateExecutionTests(unittest.TestCase):
-    """The gate scripts run for real against the repository as it is: the START was applied on 2026-12-01 (E12-START-AUTH-01) and no dispatch authorization was issued, so with
-    placeholder ids the gate must fail on the START id, the dispatch authorization and the frozen prompt of the placeholder, while the START status, the locked
+    """The gate scripts run for real against the repository as it is: the START was applied on 2026-12-01 (E12-START-AUTH-01) and the dispatch authorization E12-DISPATCH-SUT01-AUTH-01 was
+    issued the same day, so with placeholder ids the gate must fail on the START id, the dispatch authorization and the frozen prompt of the placeholder, while the START status, the locked
     configuration and the gates that depend only on files that exist hold."""
 
     def measured_env(self, **over):
@@ -423,6 +423,19 @@ class GateExecutionTests(unittest.TestCase):
                      'configuration names the sha256 of the measured workflow file (workflow revision)', 'the configuration states that E12 uses no canonical scenario',
                      'configuration names the predicate logic version of the executor', 'executor prompt frozen file exists'):
             self.assertEqual(res.get(name), 'PASS', name)
+
+    def test_the_measured_gate_passes_every_gate_for_each_of_the_ten_conditions_with_the_real_ids(self):
+        """With the START id and the dispatch authorization id of 2026-12-01 every gate of the measured workflow passes for each of the ten conditions (49 gates, none failing)."""
+        step = step_texts(read(MEASURED))[GATE_STEP_MEASURED]
+        for c in conditions():
+            cid = c['condition_id']
+            env = self.measured_env(GATE_CONDITION_ID=cid, GATE_CAMPAIGN_START_AUTHORIZATION_ID='E12-START-AUTH-01', GATE_DISPATCH_AUTHORIZATION_ID='E12-DISPATCH-SUT01-AUTH-01')
+            status, out, github_output = run_gate(step, env)
+            res = gate_results(out)
+            self.assertEqual(status, 0, (cid, out[-600:]))
+            self.assertIn('all_gates_passed=true', github_output)
+            self.assertEqual(sorted(k for k, v in res.items() if v != 'PASS'), [], cid)
+            self.assertEqual(len(res), 49, cid)
 
     def test_the_measured_gate_refuses_a_condition_that_is_not_in_the_conditions_file_and_a_wrong_sut(self):
         step = step_texts(read(MEASURED))[GATE_STEP_MEASURED]

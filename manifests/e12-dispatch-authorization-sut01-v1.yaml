@@ -1,0 +1,71 @@
+# manifests/e12-dispatch-authorization-sut01-v1.yaml -- record of the dispatch authorization E12-DISPATCH-SUT01-AUTH-01 (protocol/agent-governance-v6.md, Section 3.7).
+# The human research lead's issuance, for the assigned system under test (SUT) SUT-01, of the authorization under which the ORCHESTRATOR dispatches the frozen measured-execution workflow of E12-localization-i18n for the 10 executable conditions listed below. ORCHESTRATOR record of operation OP-DISPATCH-E12-01. Immutable once committed; a revocation is a new record.
+# The record itself is not a measured experiment and executes nothing; the dispatches it covers are recorded one by one in manifests/e12-measured-dispatch/e12-sut01.jsonl.
+record_id: "E12-DISPATCH-AUTHORIZATION-SUT01-01"
+record_class: "E12_DISPATCH_AUTHORIZATION"
+authorization_id: "E12-DISPATCH-SUT01-AUTH-01"
+version: 1
+study_id: "EUS-2026-001"
+campaign_id: "E12-localization-i18n"
+operation_id: "OP-DISPATCH-E12-01"
+assigned_sut: "SUT-01"
+recorded_by_role: "ORCHESTRATOR"
+recorded_on: "2026-12-01"
+recorded_utc: "2026-12-01T14:18:30Z"
+status: "ISSUED"
+record_validity: "VALID"
+dispatch_eligibility: "ELIGIBLE"
+revoked: false
+attempt: 1
+authorization_date: "2026-12-01"
+issued_by: "human research lead"
+authorizes_dispatches: true  # of exactly the executions listed under scope, within the limits below
+measured_experiment: false  # this record; the executions it covers are MEASURED_EXPERIMENT runs of the frozen GitHub Actions path
+executes_anything: false
+revocable_by_the_human_research_lead: true  # at any time; no revocation exists at the time of this record
+campaign_start_authorization_id: E12-START-AUTH-01
+governing_protocol: protocol/agent-governance-v6.md, Section 3.7
+n_executions: 50  # per condition
+conditions:  # in the order of the dispatch fixed by the locked campaign configuration (experiments/E12-localization-i18n/README.md; experiments/E12-localization-i18n/conditions-draft.json)
+  - E12-SUT01-API-MX
+  - E12-SUT01-API-US
+  - E12-SUT01-API-CH
+  - E12-SUT01-API-JP
+  - E12-SUT01-API-SA
+  - E12-SUT01-WEB-MX
+  - E12-SUT01-WEB-US
+  - E12-SUT01-WEB-CH
+  - E12-SUT01-WEB-JP
+  - E12-SUT01-WEB-SA
+scope:
+  assigned_sut: SUT-01
+  executions_in_all: 500
+  order: "for the conditions in the order above, one condition at a time: the single workflow run of a condition (its executions EX0001 to EX0050) is dispatched only after the run before it concluded and was imported; never a second run of a condition while one is in progress"
+  attempt: 1  # attempt + 1 is dispatched only on a separate explicit instruction that names the condition and the execution (a further-attempt approval record)
+  dispatches_per_condition: 1  # one workflow run holds the 50 executions of a condition
+  record_of_dispatches: manifests/e12-measured-dispatch/e12-sut01.jsonl  # append-only, committed before each dispatch; the run identity is appended after it
+  no_adaptation: "no decision whether, when, or how to dispatch depends on a measured output of any SUT (Sections 3.5 and 3.7)"
+  not_authorized: [any further attempt, any other condition or SUT, any change of workflow or executor, the freeze of the campaign]
+frozen_inputs:
+  public_repository: gsanchezm/experimental-utility-testing-labs
+  ref: main
+  public_main_when_issued: 6624bb6949a005b2e87f652d6178fa3245e73437
+  workflow: .github/workflows/e12-measured-execution.yml
+  workflow_sha256: 20080b280b93acc8c30d4f2a3a9f0e6eb93a6fd32565178ef5fc734d9f5356be
+  executor_prompt_version: ORCHESTRATOR-E12-localization-i18n-v1
+  executor_implementation_sha256: 7c8a1c72200c7779427bf2b56f174f1875218f4162d5ee6d8480f166c5444807  # experiments/E12-localization-i18n/executor/run-condition.sh
+  executor_prompt_sha256: 6c4780bc129ca95232a47c032189bbef05237fff2ed8b6de5d9fd436312a3e6f  # prompts/frozen/ORCHESTRATOR-E12-localization-i18n-v1.md
+  conditions_file_sha256: 16af82a0b844fb49904b46d60c986fc6cca4b95cb8a877492c8911958b0825f8  # experiments/E12-localization-i18n/conditions-draft.json
+  expected_outcomes_file_sha256: beb7e300982a7d46e476954636d08f11d5d6b410971aaadddbcc7678e3453cf9  # experiments/E12-localization-i18n/expected-outcomes/expected-outcomes-draft.json
+  run_manifest_schema_sha256: 9a86cf37c4ccd2abe3368866309e18a9f9554a2330f5dceeacda6d02a2932757  # schemas/run-manifest.schema.v2.json
+  campaign_start_authorization_id: E12-START-AUTH-01
+human_approval:
+  text_verbatim: "Your questions have been answered: \"¿Emites la autorización de despacho E12-DISPATCH-SUT01-AUTH-01 de E12-localization-i18n? Solo tú puedes emitirla (gobernanza v6, Sección 3.7). ALCANCE EXACTO: SUT-01 (el único SUT con condiciones E12); 10 condiciones en este orden, una a la vez: E12-SUT01-API-MX, E12-SUT01-API-US, E12-SUT01-API-CH, E12-SUT01-API-JP, E12-SUT01-API-SA, E12-SUT01-WEB-MX, E12-SUT01-WEB-US, E12-SUT01-WEB-CH, E12-SUT01-WEB-JP, E12-SUT01-WEB-SA; 50 ejecuciones por condición (EX0001 a EX0050), 500 en total, 10 despachos (una sola corrida de workflow por condición, con sus 50 ejecuciones dentro de ese job); intento 1; id de START E12-START-AUTH-01; cada condición se despacha solo después de que la anterior concluyó y se importó; ningún segundo despacho de una condición mientras una está en curso; ningún re-run; ningún intento adicional sin tu aprobación explícita que nombre la condición y la ejecución. INSUMOS CONGELADOS que el registro anota: workflow .github/workflows/e12-measured-execution.yml (sha256 20080b280b93acc8c30d4f2a3a9f0e6eb93a6fd32565178ef5fc734d9f5356be), prompt ORCHESTRATOR-E12-localization-i18n-v1 (sha256 6c4780bc129ca95232a47c032189bbef05237fff2ed8b6de5d9fd436312a3e6f), implementación run-condition.sh (sha256 7c8a1c72200c7779427bf2b56f174f1875218f4162d5ee6d8480f166c5444807), archivo de condiciones conditions-draft.json (sha256 16af82a0b844fb49904b46d60c986fc6cca4b95cb8a877492c8911958b0825f8), archivo de resultados esperados expected-outcomes-draft.json (sha256 beb7e300982a7d46e476954636d08f11d5d6b410971aaadddbcc7678e3453cf9), esquema del run manifest v2 (sha256 9a86cf37c4ccd2abe3368866309e18a9f9554a2330f5dceeacda6d02a2932757) y main público al emitir 6624bb6949a005b2e87f652d6178fa3245e73437 (export v106, validación 46664733286 success). Registro de despachos: manifests/e12-measured-dispatch/e12-sut01.jsonl, append-only, escrito y confirmado ANTES de cada despacho. DIFERENCIA REVELADA: bajo esta sección das la aprobación una vez y ningún despacho espera a que veas el resultado anterior; los controles son la configuración bloqueada, el gate de 49 comprobaciones por condición, las condiciones de parada del prompt congelado (gate fallido; conclusión del workflow distinta de success; artefacto sin los 50 manifiestos; insumo distinto del bloqueo; importación que obligaría a omitir, adelgazar, recodificar o truncar un archivo; cruce de un límite; revocación o tu instrucción de parar) y tu revocación en cualquier momento. Un defecto que pase todos los gates y no active una parada se repite hasta una parada o una revocación, y todo análisis o publicación de estos resultados lo dice (son 10 despachos, así que la exposición está acotada). Una categoría registrada (OBSERVED, NOT_OBSERVED, START_SURFACE_NOT_READY, INTERRUPTED_, STUB_) es dato, nunca una parada, y un NOT_OBSERVED nunca me hace cambiar un valor esperado, un predicado, el normalizador o un locator. Presupuestos de tiempo (E12-D-24): vigilante 180 s api y 600 s web, techo del job 120 min; un job que llegue al techo es parada, nunca resultado. Verificación de hoy: sobre el árbol real con el id real de START y sin autorización, el gate pasa 39 comprobaciones en cada condición y falla solo las 10 del registro de autorización; con un registro sintético ensayado en copia pasó 49 de 49 en cada una de las diez. NO HACE ESTA EMISIÓN: no despacha nada ni ejecuta ningún workflow, no congela la campaña, no autoriza intentos adicionales ni otro SUT. NO ENTRA EN VIGOR hasta que el registro manifests/e12-dispatch-authorization-sut01-v1.yaml esté publicado por una exportación (v107, con su propia línea exacta que te pediré) y el gate pase sobre el árbol público; el primer despacho se registra antes de hacerse. Recomendación: aprobar.\"=\"APRUEBO la autorización (Recomendada)\"."
+  bytes: 3867
+  sha256: de58e1490cf74a7cf4d228b6c2ed4a3b1c51526af5a8ede16fa0b1f5cdd55e5b
+  received_utc: null  # the harness stamp of the answer is not available to the ORCHESTRATOR in this session; recorded_utc above is the system clock when this record was written, after the answer
+  question_stamp: null
+  chosen_option: "APRUEBO la autorización (Recomendada)"
+  entry_kind: "the answer of the human research lead to one question that offered the issuance of the authorization E12-DISPATCH-SUT01-AUTH-01 with the exact scope restated in the text above, the frozen inputs with their sha256 values, the disclosed difference (no dispatch waits for the human research lead to see the previous outcome; the controls are the locked configuration, the gate, the stop conditions of the frozen prompt and revocation) and what the issuance does not do; the text_verbatim restates the answer as it was returned (the question string that was sent and the option chosen, without the closing sentence 'You can now continue with these answers in mind.'), and its sha256 is that of the restated text, UTF-8, without a trailing line feed"
+limits_and_stops: "the stop conditions of the frozen dispatch procedure prompts/frozen/ORCHESTRATOR-E12-localization-i18n-v1.md, section 4; on a stop nothing further is dispatched in this campaign under any authorization until the human research lead instructs a resumption"
+not_in_force_until: "this record is published by an export and the gate step of the measured workflow passes on the public tree; the first dispatch is recorded before it is made"
