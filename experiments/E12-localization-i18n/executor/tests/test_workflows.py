@@ -411,10 +411,10 @@ class GateExecutionTests(unittest.TestCase):
                      'controlled instance status CONTROLLED', 'GitHub Actions environment verification VERIFIED', 'no provisioning change awaiting re-verification',
                      'environment_type SELF_HOSTED (never PUBLIC_HOSTED for an E12 condition)'):
             self.assertEqual(res.get(name), 'PASS', name)
-        for name in ('the START row carries the campaign START authorization id', 'START record exists and names the campaign and the authorization id',
+        for name in ('E12 campaign status IN_PROGRESS', 'the START row carries the campaign START authorization id', 'START record exists and names the campaign and the authorization id',
                      'exactly one dispatch authorization record of the assigned SUT names the dispatch authorization id'):
-            self.assertEqual(res.get(name), 'FAIL', name)
-        for name in ('E12 campaign status IN_PROGRESS', 'exactly one E12 campaign START change-log row', 'locked "Campaign configuration" record exists',
+            self.assertEqual(res.get(name), 'FAIL', name)   # the campaign is FROZEN since 2026-12-01: gate G-1 refuses every dispatch
+        for name in ('exactly one E12 campaign START change-log row', 'locked "Campaign configuration" record exists',
                      'configuration names the condition', 'configuration names run-manifest schema v2', 'configuration names the executor prompt version',
                      'configuration names the executor implementation hash', 'configuration names N = 50 executions of the condition',
                      'configuration states that E12 has no hypothesis label (every comparison is EXPLORATORY)',
@@ -424,17 +424,18 @@ class GateExecutionTests(unittest.TestCase):
                      'configuration names the predicate logic version of the executor', 'executor prompt frozen file exists'):
             self.assertEqual(res.get(name), 'PASS', name)
 
-    def test_the_measured_gate_passes_every_gate_for_each_of_the_ten_conditions_with_the_real_ids(self):
-        """With the START id and the dispatch authorization id of 2026-12-01 every gate of the measured workflow passes for each of the ten conditions (49 gates, none failing)."""
+    def test_the_frozen_campaign_is_refused_by_gate_g1_alone_for_each_of_the_ten_conditions_with_the_real_ids(self):
+        """The campaign was FROZEN on 2026-12-01 (E12-FREEZE-AUTH-01). With the START id and the dispatch authorization id of that day the gate of the measured workflow
+        evaluates 49 gates for each of the ten conditions and fails exactly one: 'E12 campaign status IN_PROGRESS' (gate G-1), so the workflow refuses every dispatch."""
         step = step_texts(read(MEASURED))[GATE_STEP_MEASURED]
         for c in conditions():
             cid = c['condition_id']
             env = self.measured_env(GATE_CONDITION_ID=cid, GATE_CAMPAIGN_START_AUTHORIZATION_ID='E12-START-AUTH-01', GATE_DISPATCH_AUTHORIZATION_ID='E12-DISPATCH-SUT01-AUTH-01')
             status, out, github_output = run_gate(step, env)
             res = gate_results(out)
-            self.assertEqual(status, 0, (cid, out[-600:]))
-            self.assertIn('all_gates_passed=true', github_output)
-            self.assertEqual(sorted(k for k, v in res.items() if v != 'PASS'), [], cid)
+            self.assertNotEqual(status, 0, cid)
+            self.assertIn('all_gates_passed=false', github_output)
+            self.assertEqual(sorted(k for k, v in res.items() if v != 'PASS'), ['E12 campaign status IN_PROGRESS'], cid)
             self.assertEqual(len(res), 49, cid)
 
     def test_the_measured_gate_refuses_a_condition_that_is_not_in_the_conditions_file_and_a_wrong_sut(self):
