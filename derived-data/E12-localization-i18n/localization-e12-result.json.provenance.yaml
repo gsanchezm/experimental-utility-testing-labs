@@ -1,0 +1,60 @@
+# derived-data/E12-localization-i18n/localization-e12-result.json.provenance.yaml
+# Provenance sidecar per derived-data/README.md, rule 3 (JSON cannot carry a leading comment block).
+# Editable by ORCHESTRATOR only (protocol/agent-governance-v6.md).
+dataset: derived-data/E12-localization-i18n/localization-e12-result.json
+dataset_sha256: 68b8a50aaeb37287f03555ce7318ee5be2c5e4138c1bb398cf3d1f05b41eba3e
+campaign_id: E12-localization-i18n
+hypothesis_id: null
+part: descriptive analysis of the ten frozen conditions of E12 (five markets on each of the api and web surfaces of SUT-01); no hypothesis label applies (the statistical analysis plan covers no hypothesis for E12; every comparison is EXPLORATORY, decision E12-D-16)
+sut_ids: [SUT-01]
+sut_ids_without_condition: [SUT-02, SUT-03, SUT-04, SUT-05, SUT-06]
+sut_ids_note: the cells of the other five ecosystems and the android and ios cells of SUT-01 are carried in the result as no data, each with the reason and the evidence ids that the conditions file records (the E01 score and structural scope note that the file text also carries are not restated, E12-D-7) (SUT-02 and SUT-05 not executed for scope and time; SUT-03, SUT-04 and SUT-06 no condition configured); none is a zero
+per_run_table:
+  path: derived-data/E12-localization-i18n/outcomes-per-attempt.csv
+  sha256: 781dad195bb97953c7889f2b0fb4b5845dce708c63d8d75e522de38f1f06defd
+  note: written by the same script run from the same bundles; the result is not computed from it
+raw_inputs:
+  tree:
+    path: raw-data/E12-localization-i18n
+    git_tree: ef31fdb79d6bb9b2db270b4ea6c7389ad51ee7d9
+    pinned_at_commit: 1ba6d0ddf94903f8abb7cc05473381b93f6315be
+    campaign_state: FROZEN
+  bundles: 500
+  job_directories_ignored: 10
+  files_read: run-manifest.json and attempt-record.json of each of the 500 bundles (1000 files) and, for the 250 web bundles, the web-facts evidence file (250 files; recorded text only); the attempt record is checked against the sha256 that its run manifest lists, and the category, the status and the match flag of the run manifest are checked against the attempt record and the recorded predicate results
+transformation_script:
+  path: analysis/e12-localization-analysis/compute-localization-e12.js
+  version: git-blob-sha 30a9fd3a1462a2dc80b293dd2b7b19664fcf3029
+  runtime: Node.js v23.6.1 (manifests/toolchain-manifest.yaml, scripting_runtime; standard library only)
+pure_core:
+  path: analysis/h3-analysis/h3-metrics.js
+  version: git-blob-sha 72b1f74949cc76ce907ca2a162e5d5fbd28ef6a0
+  note: required for rate() (Wilson interval) and distinctToolchain() only; not modified (the blob sha equals the one recorded for the E04, E05 and E07 analyses)
+tests:
+  path: analysis/e12-localization-analysis/test/localization-e12.test.js
+  version: git-blob-sha 380318286a71382c35912518bbab17a94d0a1ca6
+  note: ten unit tests on synthetic attempt records (node --test analysis/e12-localization-analysis/test/localization-e12.test.js), 0 failures
+date_generated: "2026-12-03"
+date_note: local date (America/Mexico_City)
+protocol_version: v1
+correction_records_applied: []
+frozen_procedure_source: experiments/E12-localization-i18n/README.md, "Campaign configuration" (sha256 d89f28e8beca35d15c4bc7687d93ea691702b07a32ad55ba6ef9f13cd55704c8, equal at the START commit 61e1aabcd58fe109357777d59e491f0d20089420 and at HEAD), "Predicates, rules, categories" and "Order, records, reporting"; decisions E12-D-6, E12-D-9, E12-D-16, E12-D-17 and E12-D-21 (manifests/campaign-execution-decisions-v30.yaml); conditions file experiments/E12-localization-i18n/conditions-draft.json (sha256 16af82a0b844fb49904b46d60c986fc6cca4b95cb8a877492c8911958b0825f8)
+instruction: >
+  the human research lead answered "Adelante" on 2026-12-03 to the offer of three tasks (the descriptive analysis of E12, the
+  refresh D33 of the status page, the pruning of the scratch area) and, to the follow-up question of which of them to run,
+  selected all three; this is the first of them
+notes: >
+  Deterministic, non-interpretive computation. Per condition: the executions per recorded category, the proportion observed
+  (OBSERVED over the executions that reached the surface, Wilson 95% interval without continuity correction, z = 1.959963984540054),
+  each predicate beside it, the executions in which the predicates of the two criteria of E12-D-21 hold, and the recorded price
+  texts and html facts (recorded, never asserted); per market the cross-surface consistency (web P-NAMES and P-PRICE against api A2,
+  pairs by execution number, with the marginals beside it); A1 on its own as the route default; the controllability per ecosystem
+  and surface. The recorded result is 500 of 500 executions OBSERVED, 50 of 50 in each of the ten conditions, no execution stopped early
+  and no toolchain drift. The grouping of the predicates into the two criteria and the pairing by execution number were written into
+  the script after the 500 executions had been recorded; every predicate is also reported on its own and the marginals do not depend on
+  the pairing, so no grouping decides a value. The result is controllability evidence of the locale selection and of the measurement
+  against expectations pre-registered from the pinned source, never discriminating power. Not computed: any composite score, ranking,
+  hypothesis label, test, p-value, effect size, pooled rate, cross-ecosystem comparison or combination with the E01 level. The consistency
+  checks returned no violation. The first version of the result (script blob ce2a62d6; commits 9dc9e8c5c and 0afa740c2) copied the cell reasons of the conditions file with their E01 score text; on the human research lead's answer of 2026-12-03 (remove the E01 score from the result) the script was revised (commits dc482d654 and a2ecfba55) so that the no-data cells carry the reason and the evidence ids only, and the result was regenerated; the counts, the rates and every other field are unchanged. The script was run and its --check recomputation equals the files on disk, and an independent
+  recomputation in a second language (Python) from the attempt records of the same 500 bundles gave the same T, observed count, Wilson
+  bounds, predicate counts and consistent pairs for each of the ten conditions and five markets.

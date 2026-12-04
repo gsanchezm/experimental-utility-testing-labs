@@ -1,0 +1,2445 @@
+{
+  "record": "Descriptive analysis, E12-localization-i18n (derived dataset; produced by analysis/e12-localization-analysis/compute-localization-e12.js from the frozen raw-data/E12-localization-i18n)",
+  "campaign_id": "E12-localization-i18n",
+  "hypothesis_id": null,
+  "hypothesis_note": "No hypothesis label applies: the statistical analysis plan (protocol/statistical-analysis-plan-v1.md, section 4.3) covers no hypothesis for E12, so every comparison is EXPLORATORY and no support or non-support criterion exists or is invented (E12-D-16).",
+  "metric_source": "experiments/E12-localization-i18n/README.md, \"Campaign configuration\" (\"Predicates, rules, categories\"; \"Order, records, reporting\"); decisions E12-D-6, E12-D-9, E12-D-16, E12-D-17, E12-D-21 (manifests/campaign-execution-decisions-v30.yaml)",
+  "estimators": {
+    "observed": "executions with the category OBSERVED over the executions that reached the surface and were classified (OBSERVED and NOT_OBSERVED); START_SURFACE_NOT_READY, INTERRUPTED_<PHASE> and STUB_NO_BUNDLE are reported beside with their counts and never added to that denominator",
+    "observed_over_all_executions_run": "the same numerator over every execution run of the condition, reported apart",
+    "interval": "Wilson score interval without continuity correction, z = 1.959963984540054",
+    "NOT_ESTIMABLE": "the rate of an empty denominator; never reported as 0",
+    "controllability_criterion_holds": "executions in which every predicate of the E12-D-21 criterion that is configured for the cell is recorded true (api: A0, A1; web: P-LANG, P-PRICE, P-CHECKOUT), over the executions that reached the surface",
+    "language_criterion_holds": "executions in which every other predicate of the cell is recorded true (api: A2, and A3 for CH; web: P-DIR, P-NAV, P-NAMES, and P-TOGGLE for CH)",
+    "cross_surface_consistency": "per market, the pairs (execution k of the web condition, execution k of the api condition) in which web P-NAMES and P-PRICE and api A2 are all true, over the pairs in which both executions were classified"
+  },
+  "inputs": {
+    "raw_tree": "raw-data/E12-localization-i18n",
+    "raw_git_tree": "ef31fdb79d6bb9b2db270b4ea6c7389ad51ee7d9",
+    "pinned_at_commit": "1ba6d0ddf94903f8abb7cc05473381b93f6315be",
+    "campaign_state": "FROZEN",
+    "bundles": 500,
+    "job_directories_ignored": 10,
+    "conditions_file": "experiments/E12-localization-i18n/conditions-draft.json",
+    "conditions_file_sha256": "16af82a0b844fb49904b46d60c986fc6cca4b95cb8a877492c8911958b0825f8",
+    "campaign_configuration_sha256": "d89f28e8beca35d15c4bc7687d93ea691702b07a32ad55ba6ef9f13cd55704c8",
+    "web_facts_files_read_for_recorded_text_only": 250
+  },
+  "totals": {
+    "conditions": 10,
+    "executions_run": 500,
+    "executions_observed": 500,
+    "executions_not_observed": 0,
+    "executions_stopped_early": 0,
+    "note": "counts of executions only; no pooling of rates across conditions, surfaces or markets is computed"
+  },
+  "conditions": [
+    {
+      "condition_id": "E12-SUT01-API-MX",
+      "sut_id": "SUT-01",
+      "surface": "api",
+      "market": "MX",
+      "default_language": "es",
+      "currency": "MXN",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "A0": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A1": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A2": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "A0",
+        "A1"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "A2"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "route_default_A1": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-API-US",
+      "sut_id": "SUT-01",
+      "surface": "api",
+      "market": "US",
+      "default_language": "en",
+      "currency": "USD",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "A0": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A1": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A2": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "A0",
+        "A1"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "A2"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "route_default_A1": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-API-CH",
+      "sut_id": "SUT-01",
+      "surface": "api",
+      "market": "CH",
+      "default_language": "de",
+      "currency": "CHF",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "A0": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A1": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A2": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A3": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "A0",
+        "A1"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "A2",
+        "A3"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "route_default_A1": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-API-JP",
+      "sut_id": "SUT-01",
+      "surface": "api",
+      "market": "JP",
+      "default_language": "ja",
+      "currency": "JPY",
+      "decimal_places": 0,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "A0": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A1": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A2": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "A0",
+        "A1"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "A2"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "route_default_A1": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-API-SA",
+      "sut_id": "SUT-01",
+      "surface": "api",
+      "market": "SA",
+      "default_language": "ar",
+      "currency": "SAR",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "A0": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A1": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "A2": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "A0",
+        "A1"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "A2"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "route_default_A1": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-WEB-MX",
+      "sut_id": "SUT-01",
+      "surface": "web",
+      "market": "MX",
+      "default_language": "es",
+      "currency": "MXN",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "P-LANG": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-DIR": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAV": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAMES": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-PRICE": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-CHECKOUT": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "P-LANG",
+        "P-PRICE",
+        "P-CHECKOUT"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "P-DIR",
+        "P-NAV",
+        "P-NAMES"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "recorded_price_strings": {
+        "note": "the formatted text of each rendered price as read from the page, recorded and never asserted (the glyph and the exact string depend on the ICU data of the browser); executions that carry the reading: 50",
+        "distinct_strings_per_item": {
+          "p01": 1,
+          "p02": 1,
+          "p03": 1,
+          "p04": 1,
+          "p05": 1,
+          "p06": 1,
+          "p07": 1,
+          "p08": 1,
+          "p09": 1,
+          "p10": 1,
+          "p11": 1,
+          "p12": 1
+        },
+        "strings_per_item": {
+          "p01": {
+            "$227.97": 50
+          },
+          "p02": {
+            "$263.07": 50
+          },
+          "p03": {
+            "$245.52": 50
+          },
+          "p04": {
+            "$271.85": 50
+          },
+          "p05": {
+            "$236.75": 50
+          },
+          "p06": {
+            "$219.20": 50
+          },
+          "p07": {
+            "$289.40": 50
+          },
+          "p08": {
+            "$280.62": 50
+          },
+          "p09": {
+            "$298.17": 50
+          },
+          "p10": {
+            "$289.40": 50
+          },
+          "p11": {
+            "$254.30": 50
+          },
+          "p12": {
+            "$280.62": 50
+          }
+        }
+      },
+      "recorded_html": {
+        "es/ltr": 50
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-WEB-US",
+      "sut_id": "SUT-01",
+      "surface": "web",
+      "market": "US",
+      "default_language": "en",
+      "currency": "USD",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "P-LANG": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-DIR": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAV": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAMES": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-PRICE": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-CHECKOUT": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "P-LANG",
+        "P-PRICE",
+        "P-CHECKOUT"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "P-DIR",
+        "P-NAV",
+        "P-NAMES"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "recorded_price_strings": {
+        "note": "the formatted text of each rendered price as read from the page, recorded and never asserted (the glyph and the exact string depend on the ICU data of the browser); executions that carry the reading: 50",
+        "distinct_strings_per_item": {
+          "p01": 1,
+          "p02": 1,
+          "p03": 1,
+          "p04": 1,
+          "p05": 1,
+          "p06": 1,
+          "p07": 1,
+          "p08": 1,
+          "p09": 1,
+          "p10": 1,
+          "p11": 1,
+          "p12": 1
+        },
+        "strings_per_item": {
+          "p01": {
+            "$12.99": 50
+          },
+          "p02": {
+            "$14.99": 50
+          },
+          "p03": {
+            "$13.99": 50
+          },
+          "p04": {
+            "$15.49": 50
+          },
+          "p05": {
+            "$13.49": 50
+          },
+          "p06": {
+            "$12.49": 50
+          },
+          "p07": {
+            "$16.49": 50
+          },
+          "p08": {
+            "$15.99": 50
+          },
+          "p09": {
+            "$16.99": 50
+          },
+          "p10": {
+            "$16.49": 50
+          },
+          "p11": {
+            "$14.49": 50
+          },
+          "p12": {
+            "$15.99": 50
+          }
+        }
+      },
+      "recorded_html": {
+        "en/ltr": 50
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-WEB-CH",
+      "sut_id": "SUT-01",
+      "surface": "web",
+      "market": "CH",
+      "default_language": "de",
+      "currency": "CHF",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "P-LANG": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-DIR": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAV": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAMES": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-PRICE": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-CHECKOUT": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-TOGGLE": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "P-LANG",
+        "P-PRICE",
+        "P-CHECKOUT"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "P-DIR",
+        "P-NAV",
+        "P-NAMES",
+        "P-TOGGLE"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "recorded_price_strings": {
+        "note": "the formatted text of each rendered price as read from the page, recorded and never asserted (the glyph and the exact string depend on the ICU data of the browser); executions that carry the reading: 50",
+        "distinct_strings_per_item": {
+          "p01": 1,
+          "p02": 1,
+          "p03": 1,
+          "p04": 1,
+          "p05": 1,
+          "p06": 1,
+          "p07": 1,
+          "p08": 1,
+          "p09": 1,
+          "p10": 1,
+          "p11": 1,
+          "p12": 1
+        },
+        "strings_per_item": {
+          "p01": {
+            "CHF 10.16": 50
+          },
+          "p02": {
+            "CHF 11.73": 50
+          },
+          "p03": {
+            "CHF 10.94": 50
+          },
+          "p04": {
+            "CHF 12.12": 50
+          },
+          "p05": {
+            "CHF 10.55": 50
+          },
+          "p06": {
+            "CHF 9.77": 50
+          },
+          "p07": {
+            "CHF 12.90": 50
+          },
+          "p08": {
+            "CHF 12.51": 50
+          },
+          "p09": {
+            "CHF 13.29": 50
+          },
+          "p10": {
+            "CHF 12.90": 50
+          },
+          "p11": {
+            "CHF 11.34": 50
+          },
+          "p12": {
+            "CHF 12.51": 50
+          }
+        }
+      },
+      "recorded_html": {
+        "de/ltr": 50
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-WEB-JP",
+      "sut_id": "SUT-01",
+      "surface": "web",
+      "market": "JP",
+      "default_language": "ja",
+      "currency": "JPY",
+      "decimal_places": 0,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "P-LANG": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-DIR": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAV": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAMES": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-PRICE": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-CHECKOUT": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "P-LANG",
+        "P-PRICE",
+        "P-CHECKOUT"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "P-DIR",
+        "P-NAV",
+        "P-NAMES"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "recorded_price_strings": {
+        "note": "the formatted text of each rendered price as read from the page, recorded and never asserted (the glyph and the exact string depend on the ICU data of the browser); executions that carry the reading: 50",
+        "distinct_strings_per_item": {
+          "p01": 1,
+          "p02": 1,
+          "p03": 1,
+          "p04": 1,
+          "p05": 1,
+          "p06": 1,
+          "p07": 1,
+          "p08": 1,
+          "p09": 1,
+          "p10": 1,
+          "p11": 1,
+          "p12": 1
+        },
+        "strings_per_item": {
+          "p01": {
+            "￥2,051": 50
+          },
+          "p02": {
+            "￥2,367": 50
+          },
+          "p03": {
+            "￥2,209": 50
+          },
+          "p04": {
+            "￥2,446": 50
+          },
+          "p05": {
+            "￥2,130": 50
+          },
+          "p06": {
+            "￥1,972": 50
+          },
+          "p07": {
+            "￥2,604": 50
+          },
+          "p08": {
+            "￥2,525": 50
+          },
+          "p09": {
+            "￥2,683": 50
+          },
+          "p10": {
+            "￥2,604": 50
+          },
+          "p11": {
+            "￥2,288": 50
+          },
+          "p12": {
+            "￥2,525": 50
+          }
+        }
+      },
+      "recorded_html": {
+        "ja/ltr": 50
+      }
+    },
+    {
+      "condition_id": "E12-SUT01-WEB-SA",
+      "sut_id": "SUT-01",
+      "surface": "web",
+      "market": "SA",
+      "default_language": "ar",
+      "currency": "SAR",
+      "decimal_places": 2,
+      "account": "standard_user",
+      "n_planned": 50,
+      "T": 50,
+      "reached_the_surface_D": 50,
+      "category_counts": {
+        "OBSERVED": 50,
+        "NOT_OBSERVED": 0,
+        "START_SURFACE_NOT_READY": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "interrupted_counts": {},
+      "stopped_early_beside_the_results": {
+        "START_SURFACE_NOT_READY": 0,
+        "INTERRUPTED": 0,
+        "STUB_NO_BUNDLE": 0
+      },
+      "observed": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "observed_over_all_executions_run": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "predicates": {
+        "P-LANG": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-DIR": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAV": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-NAMES": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-PRICE": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        "P-CHECKOUT": {
+          "true": 50,
+          "false": 0,
+          "not_applicable": 0,
+          "proportion_true": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "controllability_predicates": [
+        "P-LANG",
+        "P-PRICE",
+        "P-CHECKOUT"
+      ],
+      "controllability_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "language_predicates": [
+        "P-DIR",
+        "P-NAV",
+        "P-NAMES"
+      ],
+      "language_criterion_holds": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "failing_predicate_counts": {},
+      "recorded_price_strings": {
+        "note": "the formatted text of each rendered price as read from the page, recorded and never asserted (the glyph and the exact string depend on the ICU data of the browser); executions that carry the reading: 50",
+        "distinct_strings_per_item": {
+          "p01": 1,
+          "p02": 1,
+          "p03": 1,
+          "p04": 1,
+          "p05": 1,
+          "p06": 1,
+          "p07": 1,
+          "p08": 1,
+          "p09": 1,
+          "p10": 1,
+          "p11": 1,
+          "p12": 1
+        },
+        "strings_per_item": {
+          "p01": {
+            "‏٤٨٫٧١ ر.س.‏": 50
+          },
+          "p02": {
+            "‏٥٦٫٢١ ر.س.‏": 50
+          },
+          "p03": {
+            "‏٥٢٫٤٦ ر.س.‏": 50
+          },
+          "p04": {
+            "‏٥٨٫٠٩ ر.س.‏": 50
+          },
+          "p05": {
+            "‏٥٠٫٥٩ ر.س.‏": 50
+          },
+          "p06": {
+            "‏٤٦٫٨٤ ر.س.‏": 50
+          },
+          "p07": {
+            "‏٦١٫٨٤ ر.س.‏": 50
+          },
+          "p08": {
+            "‏٥٩٫٩٦ ر.س.‏": 50
+          },
+          "p09": {
+            "‏٦٣٫٧١ ر.س.‏": 50
+          },
+          "p10": {
+            "‏٦١٫٨٤ ر.س.‏": 50
+          },
+          "p11": {
+            "‏٥٤٫٣٤ ر.س.‏": 50
+          },
+          "p12": {
+            "‏٥٩٫٩٦ ر.س.‏": 50
+          }
+        }
+      },
+      "recorded_html": {
+        "ar/rtl": 50
+      }
+    }
+  ],
+  "route_default_A1": {
+    "note": "A1, GET /api/pizzas without X-Language, reported on its own (E12-D-17): the pinned source declares the header default en, so English is pre-registered for every market; the sentence of the E01 record SUT01-EV-0027 is not reassessed and no E01 record is edited",
+    "per_market": [
+      {
+        "condition_id": "E12-SUT01-API-MX",
+        "market": "MX",
+        "A1": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      },
+      {
+        "condition_id": "E12-SUT01-API-US",
+        "market": "US",
+        "A1": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      },
+      {
+        "condition_id": "E12-SUT01-API-CH",
+        "market": "CH",
+        "A1": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      },
+      {
+        "condition_id": "E12-SUT01-API-JP",
+        "market": "JP",
+        "A1": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      },
+      {
+        "condition_id": "E12-SUT01-API-SA",
+        "market": "SA",
+        "A1": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      }
+    ]
+  },
+  "cross_surface_consistency": [
+    {
+      "market": "MX",
+      "web_condition": "E12-SUT01-WEB-MX",
+      "api_condition": "E12-SUT01-API-MX",
+      "pairing": "execution k of the web condition with execution k of the api condition (a reporting convention; the executions are independent)",
+      "pairs_evaluable": 50,
+      "pair_categories": {
+        "CONSISTENT": 50,
+        "WEB_ONLY_DEVIATES": 0,
+        "API_ONLY_DEVIATES": 0,
+        "BOTH_DEVIATE": 0,
+        "NOT_EVALUABLE": 0
+      },
+      "consistent": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "marginals": {
+        "web_P_NAMES_and_P_PRICE": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        },
+        "api_A2": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      }
+    },
+    {
+      "market": "US",
+      "web_condition": "E12-SUT01-WEB-US",
+      "api_condition": "E12-SUT01-API-US",
+      "pairing": "execution k of the web condition with execution k of the api condition (a reporting convention; the executions are independent)",
+      "pairs_evaluable": 50,
+      "pair_categories": {
+        "CONSISTENT": 50,
+        "WEB_ONLY_DEVIATES": 0,
+        "API_ONLY_DEVIATES": 0,
+        "BOTH_DEVIATE": 0,
+        "NOT_EVALUABLE": 0
+      },
+      "consistent": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "marginals": {
+        "web_P_NAMES_and_P_PRICE": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        },
+        "api_A2": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      }
+    },
+    {
+      "market": "CH",
+      "web_condition": "E12-SUT01-WEB-CH",
+      "api_condition": "E12-SUT01-API-CH",
+      "pairing": "execution k of the web condition with execution k of the api condition (a reporting convention; the executions are independent)",
+      "pairs_evaluable": 50,
+      "pair_categories": {
+        "CONSISTENT": 50,
+        "WEB_ONLY_DEVIATES": 0,
+        "API_ONLY_DEVIATES": 0,
+        "BOTH_DEVIATE": 0,
+        "NOT_EVALUABLE": 0
+      },
+      "consistent": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "marginals": {
+        "web_P_NAMES_and_P_PRICE": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        },
+        "api_A2": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      }
+    },
+    {
+      "market": "JP",
+      "web_condition": "E12-SUT01-WEB-JP",
+      "api_condition": "E12-SUT01-API-JP",
+      "pairing": "execution k of the web condition with execution k of the api condition (a reporting convention; the executions are independent)",
+      "pairs_evaluable": 50,
+      "pair_categories": {
+        "CONSISTENT": 50,
+        "WEB_ONLY_DEVIATES": 0,
+        "API_ONLY_DEVIATES": 0,
+        "BOTH_DEVIATE": 0,
+        "NOT_EVALUABLE": 0
+      },
+      "consistent": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "marginals": {
+        "web_P_NAMES_and_P_PRICE": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        },
+        "api_A2": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      }
+    },
+    {
+      "market": "SA",
+      "web_condition": "E12-SUT01-WEB-SA",
+      "api_condition": "E12-SUT01-API-SA",
+      "pairing": "execution k of the web condition with execution k of the api condition (a reporting convention; the executions are independent)",
+      "pairs_evaluable": 50,
+      "pair_categories": {
+        "CONSISTENT": 50,
+        "WEB_ONLY_DEVIATES": 0,
+        "API_ONLY_DEVIATES": 0,
+        "BOTH_DEVIATE": 0,
+        "NOT_EVALUABLE": 0
+      },
+      "consistent": {
+        "value": 1,
+        "x": 50,
+        "n": 50,
+        "interval": {
+          "lower": 0.9286524008666414,
+          "upper": 1
+        }
+      },
+      "marginals": {
+        "web_P_NAMES_and_P_PRICE": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        },
+        "api_A2": {
+          "value": 1,
+          "x": 50,
+          "n": 50,
+          "interval": {
+            "lower": 0.9286524008666414,
+            "upper": 1
+          }
+        }
+      }
+    }
+  ],
+  "locale_selection_controllability": [
+    {
+      "sut_id": "SUT-01",
+      "surface": "api",
+      "selection_mechanism": "the X-Country-Code request header",
+      "selection_mechanism_note": "the market is chosen by an explicit input; this is a design fact recorded in the campaign configuration (\"One execution\"), not a computed quantity",
+      "controllability_predicates": [
+        "A0",
+        "A1"
+      ],
+      "cells": 5,
+      "per_cell": [
+        {
+          "condition_id": "E12-SUT01-API-MX",
+          "market": "MX",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-US",
+          "market": "US",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-CH",
+          "market": "CH",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-JP",
+          "market": "JP",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-SA",
+          "market": "SA",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      ],
+      "cells_where_the_criterion_does_not_hold_in_every_classified_execution": [],
+      "value": "explicit selectable",
+      "language_criterion_reported_separately": [
+        {
+          "condition_id": "E12-SUT01-API-MX",
+          "market": "MX",
+          "predicates": [
+            "A2"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-US",
+          "market": "US",
+          "predicates": [
+            "A2"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-CH",
+          "market": "CH",
+          "predicates": [
+            "A2",
+            "A3"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-JP",
+          "market": "JP",
+          "predicates": [
+            "A2"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-API-SA",
+          "market": "SA",
+          "predicates": [
+            "A2"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sut_id": "SUT-01",
+      "surface": "web",
+      "selection_mechanism": "the market button of the login page",
+      "selection_mechanism_note": "the market is chosen by an explicit input; this is a design fact recorded in the campaign configuration (\"One execution\"), not a computed quantity",
+      "controllability_predicates": [
+        "P-LANG",
+        "P-PRICE",
+        "P-CHECKOUT"
+      ],
+      "cells": 5,
+      "per_cell": [
+        {
+          "condition_id": "E12-SUT01-WEB-MX",
+          "market": "MX",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-US",
+          "market": "US",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-CH",
+          "market": "CH",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-JP",
+          "market": "JP",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-SA",
+          "market": "SA",
+          "criterion_holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      ],
+      "cells_where_the_criterion_does_not_hold_in_every_classified_execution": [],
+      "value": "explicit selectable",
+      "language_criterion_reported_separately": [
+        {
+          "condition_id": "E12-SUT01-WEB-MX",
+          "market": "MX",
+          "predicates": [
+            "P-DIR",
+            "P-NAV",
+            "P-NAMES"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-US",
+          "market": "US",
+          "predicates": [
+            "P-DIR",
+            "P-NAV",
+            "P-NAMES"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-CH",
+          "market": "CH",
+          "predicates": [
+            "P-DIR",
+            "P-NAV",
+            "P-NAMES",
+            "P-TOGGLE"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-JP",
+          "market": "JP",
+          "predicates": [
+            "P-DIR",
+            "P-NAV",
+            "P-NAMES"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        },
+        {
+          "condition_id": "E12-SUT01-WEB-SA",
+          "market": "SA",
+          "predicates": [
+            "P-DIR",
+            "P-NAV",
+            "P-NAMES"
+          ],
+          "holds": {
+            "value": 1,
+            "x": 50,
+            "n": 50,
+            "interval": {
+              "lower": 0.9286524008666414,
+              "upper": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cells_without_data": {
+    "reason_source": "experiments/E12-localization-i18n/conditions-draft.json (other_ecosystems_cells, sut01_other_surfaces_cells)",
+    "ecosystems": {
+      "SUT-02": {
+        "reason": "not executed, scope and time",
+        "evidence_ids": [
+          "SUT02-EV-0020",
+          "SUT02-EV-0021"
+        ]
+      },
+      "SUT-05": {
+        "reason": "not executed, scope and time",
+        "evidence_ids": [
+          "SUT05-EV-0013",
+          "SUT05-EV-0014",
+          "SUT05-EV-0015"
+        ]
+      },
+      "SUT-03": {
+        "reason": "no condition configured",
+        "evidence_ids": [
+          "SUT03-EV-0027",
+          "SUT03-EV-0028",
+          "SUT03-EV-0029"
+        ]
+      },
+      "SUT-04": {
+        "reason": "no condition configured",
+        "evidence_ids": [
+          "SUT04-EV-0025",
+          "SUT04-EV-0026"
+        ]
+      },
+      "SUT-06": {
+        "reason": "no condition configured",
+        "evidence_ids": [
+          "SUT06-EV-0028",
+          "SUT06-EV-0029"
+        ]
+      }
+    },
+    "sut01_other_surfaces": {
+      "android": {
+        "reason": "not executed, scope and time",
+        "evidence_ids": [
+          "SUT01-EV-0028"
+        ]
+      },
+      "ios": {
+        "reason": "not executed, scope and time",
+        "evidence_ids": [
+          "SUT01-EV-0028"
+        ]
+      }
+    },
+    "note": "each is reported as no data with its reason and the evidence_id that the conditions file names; none is a zero and none is a result; the E01 capability level and its structural scope note are not restated here (E12-D-7: the E01 level stays untouched; see the E01 records by evidence_id)"
+  },
+  "reading_limits": "The campaign checks the selection of a market and its observable effects against expectations pre-registered from the pinned SUT-01 source, so a near-certain result is controllability evidence of the locale selection and of the measurement, never discriminating power (campaign configuration, \"Reporting\"). The E12 observations and the E01 capability level are separate evidence layers and are not combined (E12-D-7). The criterion groupings above follow the text of E12-D-21; they were written into this script after the 500 executions had been recorded (all OBSERVED in the table above), and every predicate is also reported on its own, so no grouping decides a value.",
+  "toolchain_drift_confounds": {},
+  "consistency_violations": [],
+  "not_computed": "No composite score, ranking, hypothesis label, test, p-value, effect size, pooled rate across conditions, cross-ecosystem comparison or combination with the E01 level; no value of the controllability other than \"explicit selectable\" is assigned by the script; the two observations of the DRY_RUN screenshots of CH after the toggle (E12-D-26) are not computed from the 50 measured CH screenshots, which stay in the raw data."
+}

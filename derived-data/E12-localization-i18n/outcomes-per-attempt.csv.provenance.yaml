@@ -1,0 +1,29 @@
+# derived-data/E12-localization-i18n/outcomes-per-attempt.csv.provenance.yaml
+# Provenance sidecar per derived-data/README.md, rule 3 (a CSV cannot carry a leading comment block).
+# Editable by ORCHESTRATOR only (protocol/agent-governance-v6.md).
+dataset: derived-data/E12-localization-i18n/outcomes-per-attempt.csv
+dataset_sha256: 781dad195bb97953c7889f2b0fb4b5845dce708c63d8d75e522de38f1f06defd
+campaign_id: E12-localization-i18n
+hypothesis_id: null
+part: "one row per execution of the 500 imported bundles (50 per condition, 10 conditions), with the recorded outcome category, the match flag, the workflow outcome status, the last phase, the reason, the failing predicate ids and the result of each predicate (empty where the predicate is not configured for the cell)"
+raw_inputs:
+  tree:
+    path: raw-data/E12-localization-i18n
+    git_tree: ef31fdb79d6bb9b2db270b4ea6c7389ad51ee7d9
+    pinned_at_commit: 1ba6d0ddf94903f8abb7cc05473381b93f6315be
+    campaign_state: FROZEN
+  bundles: 500
+  files_read: run-manifest.json and attempt-record.json of each bundle (the attempt record is checked against the sha256 that the run manifest lists)
+transformation_script:
+  path: analysis/e12-localization-analysis/compute-localization-e12.js
+  version: git-blob-sha 30a9fd3a1462a2dc80b293dd2b7b19664fcf3029
+  runtime: Node.js v23.6.1 (manifests/toolchain-manifest.yaml, scripting_runtime; standard library only)
+date_generated: "2026-12-03"
+date_note: local date (America/Mexico_City)
+protocol_version: v1
+correction_records_applied: []
+frozen_procedure_source: experiments/E12-localization-i18n/README.md, "Campaign configuration" (sha256 d89f28e8beca35d15c4bc7687d93ea691702b07a32ad55ba6ef9f13cd55704c8); decision E12-D-9
+notes: >
+  Written by the same script as derived-data/E12-localization-i18n/localization-e12-result.json, from the same bundles. Every column
+  is a recorded field of a bundle; none is interpreted, and no label is re-mapped. Rows follow the order of the conditions file and the
+  execution identifier.
